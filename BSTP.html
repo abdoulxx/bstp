@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -187,7 +188,7 @@
             <div>
               <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
               <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:29px; font-weight:800; letter-spacing:-0.6px;">Bonjour, {{ compName }}</h1>
-              <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Votre fiche est <strong style="color:#3f9540;">validée</strong> — niveau d'abonnement <strong style="color:#1f2a6b;">Premium</strong>, échéance le 12 mars 2027.</p>
+              <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Votre fiche est <strong style="color:#3f9540;">validée</strong> par la BSTP-CI.</p>
             </div>
             <div style="display:flex; gap:10px;">
               <button onClick="{{ goCorrection }}" style="padding:10px 16px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; color:#1a2236;" style-hover="border-color:#1f2a6b;">Demander une correction</button>
@@ -195,18 +196,33 @@
             </div>
           </div>
 
+          <!-- Bandeau abonnement -->
+          <div style="display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:16px 20px; margin-bottom:22px;">
+            <div style="width:44px; height:44px; border-radius:10px; background:#eef1fb; color:#1f2a6b; display:flex; align-items:center; justify-content:center; font-size:20px; flex:0 0 44px;"><i class="ph-bold ph-calendar-check"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:13.5px; font-weight:700;">Abonnement <span style="color:#1f2a6b;">Premium</span> actif</div>
+              <div style="font-size:12.5px; color:#6a7288; margin-top:2px;">Échéance le 12 mars 2027 · encore 248 jours</div>
+            </div>
+            <button onClick="{{ goAbonnement }}" style="padding:10px 16px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;" style-hover="background:#17205a;">Gérer mon abonnement</button>
+          </div>
+
           <!-- KPI row -->
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;">
             <sc-for list="{{ dashStats }}" as="s" hint-placeholder-count="4">
-              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px;">
-                <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ s.label }}</div>
+              <div onClick="{{ s.onOpen }}" style="{{ s.cardStyle }}">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+                  <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ s.label }}</div>
+                  <sc-if value="{{ s.chartId }}" hint-placeholder-val="{{ false }}">
+                    <canvas id="{{ s.chartId }}" width="72" height="28" style="display:block;"></canvas>
+                  </sc-if>
+                </div>
                 <div style="font-family:'Archivo',sans-serif; font-size:29px; font-weight:800; letter-spacing:-0.6px; font-variant-numeric:tabular-nums;">{{ s.value }}</div>
                 <div style="{{ s.deltaStyle }}">{{ s.delta }}</div>
               </div>
             </sc-for>
           </div>
 
-          <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:16px;">
+          <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:16px; align-items:start;">
             <!-- Fiche completeness + timeline -->
             <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:22px;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
@@ -245,9 +261,22 @@
                 </div>
               </div>
               <div style="background:linear-gradient(140deg,#ef7d18,#d96c11); border-radius:14px; padding:20px; color:#fff;">
-                <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Passez au niveau Platinium</div>
-                <div style="font-size:12px; color:#ffe6cf; line-height:1.5; margin-bottom:14px;">Visibilité renforcée dans le moteur de recherche et accès à tous les KPI sectoriels.</div>
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#ffe6cf; margin-bottom:8px;">Position sectorielle</div>
+                <div style="font-family:'Archivo',sans-serif; font-size:26px; font-weight:800; margin-bottom:2px;">12<sup style="font-size:13px;">e</sup> <span style="font-size:12.5px; font-weight:600; color:#ffe6cf;">/ 2 847 entreprises BTP</span></div>
+                <div style="font-size:12px; color:#ffe6cf; line-height:1.5; margin:10px 0 14px;">Débloquez le classement complet et boostez votre visibilité dans le moteur de recherche.</div>
                 <button onClick="{{ goAbonnement }}" style="padding:9px 16px; border:none; border-radius:8px; background:#fff; color:#d96c11; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit;">Comparer les offres</button>
+              </div>
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:20px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div style="width:36px; height:36px; border-radius:10px; background:#eaf4ea; color:#3f9540; display:flex; align-items:center; justify-content:center; font-size:18px; flex:0 0 36px;"><i class="ph ph-map-pin"></i></div>
+                  <div style="font-size:13px; font-weight:700;">Prochaine visite terrain</div>
+                </div>
+                <div style="font-size:13px; color:#4a5266; margin-top:12px;">15 janvier 2027 · Abidjan — Marcory Zone 4</div>
+                <div style="font-size:12px; color:#9aa1b4; margin-top:3px;">Agent référent : K. Traoré</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+                  <span style="display:inline-flex; padding:4px 10px; border-radius:14px; font-size:11px; font-weight:700; color:#1f2a6b; background:#eef1fb;">Planifiée</span>
+                  <button onClick="{{ goFiche }}" style="border:none; background:none; padding:0; color:#1f2a6b; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit;">Voir le dernier rapport →</button>
+                </div>
               </div>
             </div>
           </div>
@@ -472,25 +501,35 @@
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px;">
             <sc-for list="{{ kpiCards }}" as="k" hint-placeholder-count="4">
               <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px; position:relative; overflow:hidden;">
+                <div style="width:32px; height:32px; border-radius:9px; background:{{ k.iconBg }}; color:{{ k.iconColor }}; display:flex; align-items:center; justify-content:center; font-size:16px; margin-bottom:12px;"><i class="{{ k.iconClass }}"></i></div>
                 <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ k.label }}</div>
                 <div style="font-family:'Archivo',sans-serif; font-size:26px; font-weight:800; letter-spacing:-0.5px; font-variant-numeric:tabular-nums;">{{ k.value }}</div>
                 <div style="font-size:12px; color:#6a7288; margin-top:6px;">{{ k.sub }}</div>
                 <sc-if value="{{ k.locked }}" hint-placeholder-val="{{ false }}">
-                  <div style="position:absolute; inset:0; background:rgba(244,245,248,0.72); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center;">
-                    <span style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#ef7d18;"><i class="ph-bold ph-lock-simple"></i>Platinium</span>
+                  <div style="position:absolute; inset:0; background:rgba(255,247,238,0.88); backdrop-filter:blur(4px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;">
+                    <span style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#ef7d18; text-transform:uppercase; letter-spacing:0.4px;"><i class="ph-bold ph-lock-simple"></i>Platinium</span>
+                    <button onClick="{{ goAbonnement }}" style="padding:7px 14px; border:none; border-radius:8px; background:#ef7d18; color:#fff; font-weight:700; font-size:11.5px; cursor:pointer; font-family:inherit;">Débloquer</button>
                   </div>
                 </sc-if>
               </div>
             </sc-for>
           </div>
           <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px;">
-            <h3 style="margin:0 0 20px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Répartition des entreprises par métier (indice de concurrence)</h3>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+              <h3 style="margin:0; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Répartition des entreprises par métier (indice de concurrence)</h3>
+              <span style="font-size:12px; color:#9aa1b4;">Moyenne secteur : <strong style="color:#1a2236;">60%</strong></span>
+            </div>
             <div style="display:flex; flex-direction:column; gap:16px;">
               <sc-for list="{{ sectorBars }}" as="b" hint-placeholder-count="6">
                 <div style="display:flex; align-items:center; gap:16px;">
-                  <span style="width:130px; font-size:13px; font-weight:600;">{{ b.label }}</span>
+                  <div style="width:150px; flex:0 0 150px; display:flex; align-items:center; gap:6px;">
+                    <span style="{{ b.labelStyle }}">{{ b.label }}</span>
+                    <sc-if value="{{ b.mine }}" hint-placeholder-val="{{ false }}">
+                      <span style="padding:2px 7px; border-radius:9px; font-size:9.5px; font-weight:800; color:#fff; background:#ef7d18;">VOUS</span>
+                    </sc-if>
+                  </div>
                   <div style="flex:1; height:10px; background:#eef0f4; border-radius:5px; overflow:hidden;"><div style="{{ b.barStyle }}"></div></div>
-                  <span style="width:44px; text-align:right; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;">{{ b.pct }}%</span>
+                  <span style="width:44px; text-align:right; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; color:{{ b.pctColor }};">{{ b.pct }}%</span>
                 </div>
               </sc-for>
             </div>
@@ -832,6 +871,32 @@ class Component extends DCLogic {
     reviewDecision: null, // approved | rejected
   };
 
+  componentDidMount() { this.renderSparklines(); }
+  componentDidUpdate() { this.renderSparklines(); }
+
+  renderSparklines() {
+    if (typeof Chart === 'undefined') { setTimeout(() => this.renderSparklines(), 150); return; }
+    const specs = {
+      'spark-vues': { data:[38,52,48,63,58,74,86], color:'#3f9540' },
+      'spark-recherche': { data:[50,46,58,54,62,66,72], color:'#3f9540' },
+    };
+    Object.entries(specs).forEach(([id, { data, color }]) => {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const existing = Chart.getChart(canvas);
+      if (existing) { existing.data.datasets[0].data = data; existing.update('none'); return; }
+      new Chart(canvas, {
+        type: 'line',
+        data: { labels: data.map((_, i) => i), datasets: [{ data, borderColor: color, backgroundColor: color + '22', borderWidth: 2, tension: 0.4, fill: true, pointRadius: 0 }] },
+        options: {
+          responsive: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: { x: { display: false }, y: { display: false } },
+        },
+      });
+    });
+  }
+
   icon(key) {
     const E = React.createElement;
     const svg = (...c) => E('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round' }, c);
@@ -913,11 +978,14 @@ class Component extends DCLogic {
     ];
 
     const dashStats = [
-      { label:'Vues de ma fiche (30 j)', value:'1 284', delta:'▲ 18% vs mois préc.', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'} },
-      { label:'Apparitions recherche', value:'642', delta:'▲ 9%', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'} },
+      { label:'Vues de ma fiche (30 j)', value:'1 284', delta:'▲ 18% vs mois préc.', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'}, chartId:'spark-vues' },
+      { label:'Apparitions recherche', value:'642', delta:'▲ 9%', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'}, chartId:'spark-recherche' },
       { label:'Rapports disponibles', value:'3', delta:'1 nouveau', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#ef7d18',marginTop:'6px'} },
-      { label:'Jours avant échéance', value:'248', delta:'Abonnement Premium', deltaStyle:{fontSize:'12px',fontWeight:600,color:'#6a7288',marginTop:'6px'} },
-    ];
+      { label:'Pièces justificatives', value:'3/4', delta:'1 en attente d\'analyse', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#ef7d18',marginTop:'6px'}, onOpen:()=>this.go('e_pieces') },
+    ].map(s => ({
+      ...s,
+      cardStyle: { background:'#fff', border:'1px solid #e5e8f0', borderRadius:'14px', padding:'18px', cursor: s.onOpen ? 'pointer' : 'default' },
+    }));
     const activity = [
       { dot:'#3f9540', title:'Fiche entreprise validée par la BSTP-CI', meta:'Agent : K. Traoré — visite terrain du 02/07', date:'04 JUIL' },
       { dot:'#1f2a6b', title:'Rapport de diagnostic déposé', meta:'Diagnostic_technique_2026.pdf — 2,4 Mo', date:'02 JUIL' },
@@ -1055,15 +1123,20 @@ class Component extends DCLogic {
 
       // ---------- KPI SECTORIELS ----------
       kpiCards: [
-        { label:'Entreprises du secteur BTP', value:'2 847', sub:'Abidjan : 1 612', locked:false },
-        { label:'Emplois recensés (secteur)', value:'38 400', sub:'+6,2% sur 12 mois', locked:false },
-        { label:'Contrats de sous-traitance', value:'1 156', sub:'Volume estimé 42 Mds FCFA', locked:true },
-        { label:'Part de marché estimée', value:'••••', sub:'Réservé niveau Platinium', locked:true },
+        { label:'Entreprises du secteur BTP', value:'2 847', sub:'Abidjan : 1 612', locked:false, iconClass:'ph-bold ph-buildings', iconBg:'#eef1fb', iconColor:'#1f2a6b' },
+        { label:'Emplois recensés (secteur)', value:'38 400', sub:'+6,2% sur 12 mois', locked:false, iconClass:'ph-bold ph-users-three', iconBg:'#eaf4ea', iconColor:'#3f9540' },
+        { label:'Contrats de sous-traitance', value:'1 156', sub:'Volume estimé 42 Mds FCFA', locked:true, iconClass:'ph-bold ph-handshake', iconBg:'#fdf1e5', iconColor:'#ef7d18' },
+        { label:'Part de marché estimée', value:'••••', sub:'Réservé niveau Platinium', locked:true, iconClass:'ph-bold ph-chart-pie-slice', iconBg:'#fdf1e5', iconColor:'#ef7d18' },
       ],
       sectorBars: [
-        { label:'Gros œuvre', pct:82 }, { label:'Second œuvre', pct:64 }, { label:'Génie civil', pct:71 },
-        { label:'VRD', pct:48 }, { label:'Électricité', pct:56 }, { label:'Plomberie', pct:39 },
-      ].map(b => ({ ...b, barStyle:{ width:b.pct+'%', height:'100%', background:'linear-gradient(90deg,#1f2a6b,#3a4bb0)', borderRadius:'5px' } })),
+        { label:'Gros œuvre', pct:82, mine:true }, { label:'Génie civil', pct:71 }, { label:'Second œuvre', pct:64 },
+        { label:'Électricité', pct:56 }, { label:'VRD', pct:48 }, { label:'Plomberie', pct:39 },
+      ].map(b => ({
+        ...b,
+        barStyle: { width:b.pct+'%', height:'100%', borderRadius:'5px', background: b.mine ? 'linear-gradient(90deg,#ef7d18,#f6a35a)' : 'linear-gradient(90deg,#1f2a6b,#3a4bb0)' },
+        labelStyle: { fontSize:'13px', fontWeight: b.mine ? 800 : 600, color: b.mine ? '#ef7d18' : '#1a2236' },
+        pctColor: b.mine ? '#ef7d18' : '#1a2236',
+      })),
 
       // ---------- ABONNEMENT / PAIEMENT ----------
       plans: [
