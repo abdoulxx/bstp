@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Libre Franklin', system-ui, sans-serif; color: #1a2236; background: #eef0f4; -webkit-font-smoothing: antialiased; }
+  a { color: #1f2a6b; text-decoration: none; }
+  a:hover { color: #ef7d18; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #c8cdda; border-radius: 6px; border: 2px solid #eef0f4; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .login-hero { position: relative; overflow: hidden; }
+  .login-hero::before { content:''; position:absolute; inset:0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.12) 1.5px, transparent 0); background-size: 26px 26px; opacity:.55; }
+  .login-hero::after { content:''; position:absolute; width:520px; height:520px; border-radius:50%; background: radial-gradient(circle, rgba(239,125,24,.28), transparent 70%); top:-180px; right:-160px; }
+</style>
+</helmet>
+<div style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
+
+  <!-- ======================= CONNEXION ======================= -->
+  <sc-if value="{{ scr.login }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1; display:flex; overflow:hidden;">
+    <!-- Brand panel -->
+    <div class="login-hero" style="width:46%; min-width:420px; background:linear-gradient(150deg,#1f2a6b,#10173f); color:#fff; display:flex; flex-direction:column; justify-content:space-between; padding:48px 52px;">
+      <div style="position:relative; z-index:1; display:flex; align-items:center; gap:12px;">
+        <img src="assets/bstp-logo.png" alt="BSTP-CI" style="height:38px; width:auto; display:block; background:#fff; border-radius:8px; padding:4px 6px;" />
+        <div style="display:flex; flex-direction:column; line-height:1.1;">
+          <span style="font-weight:800; font-size:15px; letter-spacing:-0.2px;">DATA HUB</span>
+          <span style="font-size:10px; color:#c3c8e6; font-weight:600; letter-spacing:0.6px; text-transform:uppercase;">Observatoire BSTP-CI</span>
+        </div>
+      </div>
+
+      <div style="position:relative; z-index:1;">
+        <h1 style="margin:0 0 14px; font-family:'Archivo',sans-serif; font-size:32px; font-weight:800; letter-spacing:-0.7px; line-height:1.25;">La base nationale de données sur les entreprises ivoiriennes</h1>
+        <p style="margin:0 0 28px; font-size:14.5px; color:#c3c8e6; line-height:1.6; max-width:420px;">Recensement, validation terrain et pilotage de la sous-traitance — un espace sécurisé pour les entreprises et les équipes BSTP-CI.</p>
+        <div style="display:flex; gap:14px;">
+          <sc-for list="{{ loginStats }}" as="st" hint-placeholder-count="3">
+            <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 16px; flex:1;">
+              <div style="font-family:'Archivo',sans-serif; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums;">{{ st.value }}</div>
+              <div style="font-size:11px; color:#c3c8e6; margin-top:4px;">{{ st.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:relative; z-index:1; display:flex; align-items:center; gap:8px; font-size:11.5px; color:#a9b0d4;">
+        <i class="ph-bold ph-shield-check" style="font-size:15px;"></i>
+        <span>Connexion sécurisée · MFA via Keycloak · Hébergement Côte d'Ivoire</span>
+      </div>
+    </div>
+
+    <!-- Form panel -->
+    <div style="flex:1; display:flex; flex-direction:column; background:#fff; overflow-y:auto;">
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:48px;">
+        <div style="width:100%; max-width:380px;">
+          <div style="display:inline-flex; background:#f4f5f8; border:1px solid #e5e8f0; border-radius:10px; padding:3px; margin-bottom:28px;">
+            <button onClick="{{ setLoginEnt }}" style="{{ loginSegEntStyle }}">Espace Entreprise</button>
+            <button onClick="{{ setLoginAdm }}" style="{{ loginSegAdmStyle }}">Administration BSTP</button>
+          </div>
+
+          <h2 style="margin:0 0 6px; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.5px;">{{ loginTitle }}</h2>
+          <p style="margin:0 0 28px; font-size:13.5px; color:#6a7288;">{{ loginSubtitle }}</p>
+
+          <sc-if value="{{ loginIsEnt }}" hint-placeholder-val="{{ true }}">
+            <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;">
+              <span style="font-size:13px; font-weight:600;">Numéro NCC</span>
+              <input placeholder="CI-2019-A-1847" style="padding:12px 14px; border:1px solid #d6dae6; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:14px;" />
+            </label>
+          </sc-if>
+          <sc-if value="{{ loginIsAdm }}" hint-placeholder-val="{{ false }}">
+            <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;">
+              <span style="font-size:13px; font-weight:600;">Identifiant / e-mail</span>
+              <input placeholder="k.traore@bstp.ci" style="padding:12px 14px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" />
+            </label>
+          </sc-if>
+
+          <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:600;">Mot de passe</span>
+            <input type="password" placeholder="••••••••••" style="padding:12px 14px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" />
+          </label>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#4a5266;">
+              <input type="checkbox" style="width:15px; height:15px;" />Se souvenir de moi
+            </label>
+            <a href="#" style="font-size:12.5px; font-weight:600;">Mot de passe oublié ?</a>
+          </div>
+
+          <button onClick="{{ doLogin }}" style="width:100%; padding:13px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;" style-hover="background:#17205a;">Se connecter</button>
+
+          <sc-if value="{{ loginIsEnt }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; align-items:center; gap:12px; margin:22px 0;">
+              <div style="flex:1; height:1px; background:#f0f1f5;"></div>
+              <span style="font-size:11.5px; color:#9aa1b4;">NOUVELLE ENTREPRISE</span>
+              <div style="flex:1; height:1px; background:#f0f1f5;"></div>
+            </div>
+            <button onClick="{{ goInscriptionFromLogin }}" style="width:100%; padding:12px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit; color:#1f2a6b;" style-hover="border-color:#1f2a6b;">Créer mon compte entreprise</button>
+          </sc-if>
+
+          <div style="margin-top:26px; display:flex; align-items:center; gap:8px; padding:12px 14px; background:#eef1fb; border-radius:10px; font-size:12px; color:#1f2a6b;">
+            <i class="ph ph-lock-simple" style="font-size:15px;"></i>
+            <span>Vos identifiants sont protégés — authentification renforcée pour les comptes d'administration.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ======================= COQUILLE APPLICATIVE ======================= -->
+  <sc-if value="{{ appShell }}" hint-placeholder-val="{{ true }}">
+  <!-- TOPBAR -->
+  <header style="height:64px; flex:0 0 64px; background:#ffffff; border-bottom:1px solid #e5e8f0; display:flex; align-items:center; gap:20px; padding:0 24px; z-index:20;">
+    <div style="display:flex; align-items:center; gap:12px; min-width:260px;">
+      <img src="assets/bstp-logo.png" alt="BSTP-CI" style="height:40px; width:auto; display:block;" />
+      <div style="display:flex; flex-direction:column; line-height:1.1;">
+        <span style="font-weight:800; font-size:15px; color:#1f2a6b; letter-spacing:-0.2px;">DATA HUB</span>
+        <span style="font-size:10px; color:#6a7288; font-weight:600; letter-spacing:0.6px; text-transform:uppercase;">Observatoire BSTP-CI</span>
+      </div>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <!-- Space switcher -->
+    <div style="display:flex; background:#f4f5f8; border:1px solid #e5e8f0; border-radius:10px; padding:3px;">
+      <button onClick="{{ toEntreprise }}" style="{{ segEntStyle }}">Espace Entreprise</button>
+      <button onClick="{{ toAdmin }}" style="{{ segAdmStyle }}">Administration BSTP</button>
+    </div>
+
+    <button style="position:relative; width:40px; height:40px; border-radius:10px; border:1px solid #e5e8f0; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#f4f5f8;" onClick="{{ goAlertes }}">
+      <i class="ph ph-bell" style="font-size:19px; color:#4a5266;"></i>
+      <span style="position:absolute; top:6px; right:7px; width:8px; height:8px; background:#ef7d18; border-radius:50%; border:1.5px solid #fff;"></span>
+    </button>
+  </header>
+
+  <div style="flex:1; display:flex; overflow:hidden;">
+
+    <!-- SIDEBAR -->
+    <aside style="width:256px; flex:0 0 256px; background:#ffffff; border-right:1px solid #e5e8f0; display:flex; flex-direction:column; overflow-y:auto; padding:18px 12px;">
+      <div style="padding:6px 10px 12px; font-size:11px; font-weight:700; letter-spacing:0.7px; text-transform:uppercase; color:#9aa1b4;">{{ navGroupLabel }}</div>
+      <nav style="display:flex; flex-direction:column; gap:2px;">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+          <button onClick="{{ item.onClick }}" style="{{ item.style }}">
+            <i class="{{ item.iconClass }}" style="font-size:19px; width:20px; flex:0 0 20px; text-align:center;"></i>
+            <span style="flex:1; text-align:left;">{{ item.label }}</span>
+            <sc-if value="{{ item.badge }}" hint-placeholder-val="0">
+              <span style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </nav>
+
+      <div style="flex:1;"></div>
+
+      <div style="margin:12px 8px 4px; padding:12px; border-radius:12px; background:#f8f9fc; border:1px solid #e5e8f0; display:flex; align-items:center; gap:10px;">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:700; line-height:1.3;">{{ userName }}</div>
+          <div style="font-size:11px; color:#6a7288; margin-top:2px;">{{ userRole }}</div>
+        </div>
+        <button title="Déconnexion" onClick="{{ logout }}" style="width:30px; height:30px; flex:0 0 30px; border-radius:8px; border:1px solid #e5e8f0; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#fdf1e5; border-color:#ef7d18;">
+          <i class="ph ph-sign-out" style="font-size:15px; color:#4a5266;"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main style="flex:1; overflow-y:auto; background:#eef0f4;">
+      <div style="max-width:1180px; margin:0 auto; padding:28px 36px 60px;">
+
+        <!-- ======================= ENTREPRISE : DASHBOARD ======================= -->
+        <sc-if value="{{ scr.e_dash }}" hint-placeholder-val="{{ true }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:24px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+              <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:29px; font-weight:800; letter-spacing:-0.6px;">Bonjour, {{ compName }}</h1>
+              <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Votre fiche est <strong style="color:#3f9540;">validée</strong> — niveau d'abonnement <strong style="color:#1f2a6b;">Premium</strong>, échéance le 12 mars 2027.</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button onClick="{{ goCorrection }}" style="padding:10px 16px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; color:#1a2236;" style-hover="border-color:#1f2a6b;">Demander une correction</button>
+              <button onClick="{{ goFiche }}" style="padding:10px 16px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;" style-hover="background:#17205a;">Voir ma fiche</button>
+            </div>
+          </div>
+
+          <!-- KPI row -->
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;">
+            <sc-for list="{{ dashStats }}" as="s" hint-placeholder-count="4">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px;">
+                <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ s.label }}</div>
+                <div style="font-family:'Archivo',sans-serif; font-size:29px; font-weight:800; letter-spacing:-0.6px; font-variant-numeric:tabular-nums;">{{ s.value }}</div>
+                <div style="{{ s.deltaStyle }}">{{ s.delta }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:16px;">
+            <!-- Fiche completeness + timeline -->
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:22px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+                <h3 style="margin:0; font-family:'Archivo',sans-serif; font-size:16px; font-weight:700;">Complétude de ma fiche entreprise</h3>
+                <span style="font-family:'Archivo',sans-serif; font-size:15px; font-weight:800; color:#3f9540;">86%</span>
+              </div>
+              <div style="height:10px; background:#eef0f4; border-radius:6px; overflow:hidden; margin-bottom:20px;">
+                <div style="width:86%; height:100%; background:linear-gradient(90deg,#3f9540,#5cb85c);"></div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:2px;">
+                <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
+                  <div style="display:flex; gap:14px; padding:12px 0; border-bottom:1px solid #f0f1f5;">
+                    <div style="width:10px; height:10px; border-radius:50%; margin-top:5px; flex:0 0 10px; background:{{ a.dot }};"></div>
+                    <div style="flex:1;">
+                      <div style="font-size:13.5px; font-weight:600;">{{ a.title }}</div>
+                      <div style="font-size:12px; color:#6a7288; margin-top:2px;">{{ a.meta }}</div>
+                    </div>
+                    <div style="font-size:11px; color:#9aa1b4; font-family:'IBM Plex Mono',monospace;">{{ a.date }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- Quick actions -->
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:20px;">
+                <h3 style="margin:0 0 14px; font-family:'Archivo',sans-serif; font-size:16px; font-weight:700;">Actions rapides</h3>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <sc-for list="{{ dashActions }}" as="a" hint-placeholder-count="3">
+                    <button onClick="{{ a.onClick }}" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #e5e8f0; border-radius:12px; background:#fff; cursor:pointer; font-family:inherit; text-align:left;" style-hover="border-color:#1f2a6b; background:#f8f9fc;">
+                      <span style="{{ a.tileStyle }}"><i class="{{ a.iconClass }}"></i></span>
+                      <span style="flex:1; font-size:13px; font-weight:600;">{{ a.label }}</span>
+                      <i class="ph ph-caret-right" style="font-size:16px; color:#c2c7d4;"></i>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="background:linear-gradient(140deg,#ef7d18,#d96c11); border-radius:14px; padding:20px; color:#fff;">
+                <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Passez au niveau Platinium</div>
+                <div style="font-size:12px; color:#ffe6cf; line-height:1.5; margin-bottom:14px;">Visibilité renforcée dans le moteur de recherche et accès à tous les KPI sectoriels.</div>
+                <button onClick="{{ goAbonnement }}" style="padding:9px 16px; border:none; border-radius:8px; background:#fff; color:#d96c11; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit;">Comparer les offres</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : AUTO-ENREGISTREMENT ======================= -->
+        <sc-if value="{{ scr.e_inscription }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Auto-enregistrement</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Digitalisation du formulaire de recensement — saisie par étapes avec contrôles immédiats.</p>
+          </div>
+
+          <!-- Stepper -->
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:22px 26px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; gap:0;">
+              <sc-for list="{{ stepper }}" as="st" hint-placeholder-count="5">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div style="{{ st.circleStyle }}">{{ st.mark }}</div>
+                  <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+                </div>
+                <div style="flex:1; height:2px; background:#e5e8f0; margin:0 14px; min-width:20px;"></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:28px;">
+            <!-- Step 1 -->
+            <sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
+              <h3 style="margin:0 0 20px; font-family:'Archivo',sans-serif; font-size:17px; font-weight:700;">1 · Identité de l'entreprise</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Raison sociale</span><input value="{{ form.raison }}" onInput="{{ f.raison }}" placeholder="IvoireConstruct SARL" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Numéro NCC</span><input value="{{ form.ncc }}" onInput="{{ f.ncc }}" placeholder="CI-2019-A-1847" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:14px;" /></label>
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Forme juridique</span><select value="{{ form.forme }}" onChange="{{ f.forme }}" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px; background:#fff;"><option>SARL</option><option>SA</option><option>SAS</option><option>Entreprise individuelle</option><option>GIE</option></select></label>
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Région</span><select value="{{ form.region }}" onChange="{{ f.region }}" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px; background:#fff;"><option>Abidjan</option><option>Yamoussoukro</option><option>Bouaké</option><option>San-Pédro</option><option>Korhogo</option></select></label>
+              </div>
+              <div style="margin-top:16px; display:flex; align-items:center; gap:8px; padding:12px 14px; background:#eef1fb; border-radius:10px; font-size:12.5px; color:#1f2a6b;">
+                <span>Le NCC est vérifié en temps réel dans le référentiel du DATA HUB.</span>
+                <i class="ph ph-info" style="order:-1; font-size:16px;"></i>
+              </div>
+            </sc-if>
+            <!-- Step 2 -->
+            <sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
+              <h3 style="margin:0 0 20px; font-family:'Archivo',sans-serif; font-size:17px; font-weight:700;">2 · Activité & effectif</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Secteur d'activité principal</span><input value="{{ form.secteur }}" onInput="{{ f.secteur }}" placeholder="BTP — Gros œuvre" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Effectif salarié</span><input value="{{ form.effectif }}" onInput="{{ f.effectif }}" placeholder="48" type="number" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+                <label style="display:flex; flex-direction:column; gap:6px; grid-column:1 / -1;"><span style="font-size:13px; font-weight:600;">Description de l'activité</span><textarea value="{{ form.activite }}" onInput="{{ f.activite }}" rows="4" placeholder="Décrivez les prestations de sous-traitance proposées…" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea></label>
+              </div>
+            </sc-if>
+            <!-- Step 3 -->
+            <sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
+              <h3 style="margin:0 0 20px; font-family:'Archivo',sans-serif; font-size:17px; font-weight:700;">3 · Coordonnées</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">E-mail professionnel</span><input value="{{ form.email }}" onInput="{{ f.email }}" placeholder="contact@ivoireconstruct.ci" type="email" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+                <label style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; font-weight:600;">Téléphone</span><input value="{{ form.tel }}" onInput="{{ f.tel }}" placeholder="+225 07 00 00 00" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+              </div>
+            </sc-if>
+            <!-- Step 4 -->
+            <sc-if value="{{ st4 }}" hint-placeholder-val="{{ false }}">
+              <h3 style="margin:0 0 8px; font-family:'Archivo',sans-serif; font-size:17px; font-weight:700;">4 · Pièces justificatives</h3>
+              <p style="margin:0 0 18px; font-size:13px; color:#6a7288;">Formats acceptés : PDF, JPG, PNG — max 10 Mo. Chaque fichier est analysé par antivirus (ClamAV).</p>
+              <div style="border:2px dashed #c8cdda; border-radius:14px; padding:34px; text-align:center; background:#f8f9fc;">
+                <div style="font-size:38px; margin-bottom:8px; color:#9aa1b4;"><i class="ph ph-cloud-arrow-up"></i></div>
+                <div style="font-weight:700; font-size:14px;">Glissez vos fichiers ici</div>
+                <div style="font-size:12.5px; color:#6a7288; margin-top:4px;">RCCM, attestation fiscale, dossier technique, fiche d'adhésion</div>
+                <button style="margin-top:14px; padding:9px 18px; border:1px solid #1f2a6b; background:#fff; color:#1f2a6b; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">Parcourir</button>
+              </div>
+            </sc-if>
+            <!-- Step 5 -->
+            <sc-if value="{{ st5 }}" hint-placeholder-val="{{ false }}">
+              <h3 style="margin:0 0 6px; font-family:'Archivo',sans-serif; font-size:17px; font-weight:700;">5 · Récapitulatif</h3>
+              <p style="margin:0 0 18px; font-size:13px; color:#6a7288;">Vérifiez vos informations. Après soumission, la BSTP-CI procède à une validation manuelle après visite terrain.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 32px; border:1px solid #e5e8f0; border-radius:12px; padding:8px 20px;">
+                <sc-for list="{{ recap }}" as="r" hint-placeholder-count="8">
+                  <div style="display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #f0f1f5;">
+                    <span style="font-size:13px; color:#6a7288;">{{ r.k }}</span>
+                    <span style="font-size:13px; font-weight:600; text-align:right;">{{ r.v }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <!-- Nav buttons -->
+            <div style="display:flex; justify-content:space-between; margin-top:26px; padding-top:20px; border-top:1px solid #f0f1f5;">
+              <sc-if value="{{ canPrev }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ prevStep }}" style="padding:11px 20px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;">← Précédent</button>
+              </sc-if>
+              <div style="flex:1;"></div>
+              <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ submitInscription }}" style="padding:11px 22px; border:none; background:#3f9540; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">{{ nextLabel }}</button>
+              </sc-if>
+              <sc-if value="{{ st5 }}" hint-placeholder-val="{{ true }}">
+                <span></span>
+              </sc-if>
+              <button onClick="{{ nextStep }}" style="{{ nextBtnStyle }}">Continuer →</button>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : PIÈCES ======================= -->
+        <sc-if value="{{ scr.e_pieces }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Pièces justificatives</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Tous les fichiers déposés sont analysés par antivirus avant transmission à la BSTP-CI.</p>
+          </div>
+          <div style="border:2px dashed #c8cdda; border-radius:14px; padding:26px; text-align:center; background:#fff; margin-bottom:18px;">
+            <div style="font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;"><i class="ph ph-cloud-arrow-up" style="font-size:18px;"></i>Déposer un nouveau document</div>
+            <div style="font-size:12.5px; color:#6a7288; margin-top:4px;">PDF, JPG, PNG — max 10 Mo</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ pieces }}" as="p" hint-placeholder-count="4">
+              <div style="display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #e5e8f0; border-radius:12px; padding:16px 18px;">
+                <div style="width:44px; height:44px; border-radius:10px; background:#f4f5f8; display:flex; align-items:center; justify-content:center; font-size:22px; color:#6a7288;"><i class="ph ph-file-pdf"></i></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; font-weight:700;">{{ p.name }}</div>
+                  <div style="font-size:12px; color:#6a7288; margin-top:2px; font-family:'IBM Plex Mono',monospace;">{{ p.file }} · {{ p.size }}</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; color:{{ p.color }}; background:{{ p.bg }};"><i class="{{ p.iconClass }}" style="font-size:14px;"></i>{{ p.status }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : FICHE & RAPPORTS ======================= -->
+        <sc-if value="{{ scr.e_fiche }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Ma fiche & mes rapports</h1>
+          </div>
+          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:16px;">
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px;">
+              <div style="display:flex; align-items:center; gap:16px; padding-bottom:18px; border-bottom:1px solid #f0f1f5; margin-bottom:18px;">
+                <div style="width:56px; height:56px; border-radius:12px; background:linear-gradient(140deg,#1f2a6b,#151d4e); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;">IC</div>
+                <div style="flex:1;">
+                  <div style="font-size:18px; font-weight:800;">IvoireConstruct SARL</div>
+                  <div style="font-size:12.5px; color:#6a7288; font-family:'IBM Plex Mono',monospace;">NCC CI-2019-A-1847</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; color:#3f9540; background:#eaf4ea;"><i class="ph-bold ph-check-circle" style="font-size:14px;"></i>Fiche validée</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 24px;">
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Forme juridique</div><div style="font-size:14px; font-weight:600; margin-top:3px;">SARL</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Secteur</div><div style="font-size:14px; font-weight:600; margin-top:3px;">BTP — Gros œuvre</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Effectif</div><div style="font-size:14px; font-weight:600; margin-top:3px;">48 salariés</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Région</div><div style="font-size:14px; font-weight:600; margin-top:3px;">Abidjan — Marcory Zone 4</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Niveau d'adhésion</div><div style="font-size:14px; font-weight:600; margin-top:3px; color:#1f2a6b;">Premium</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase; letter-spacing:0.4px;">Dernière visite</div><div style="font-size:14px; font-weight:600; margin-top:3px;">02/07/2026</div></div>
+              </div>
+              <div style="margin-top:20px; display:flex; gap:10px;">
+                <button onClick="{{ goCorrection }}" style="padding:10px 16px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;">Demander une correction</button>
+              </div>
+            </div>
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:22px;">
+              <h3 style="margin:0 0 14px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Rapports déposés par la BSTP-CI</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ ficheReports }}" as="r" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; gap:12px; padding:12px; border:1px solid #e5e8f0; border-radius:10px;">
+                    <div style="width:36px; height:36px; border-radius:8px; background:#f4f5f8; display:flex; align-items:center; justify-content:center; font-size:18px; color:#6a7288;"><i class="ph ph-file-text"></i></div>
+                    <div style="flex:1;">
+                      <div style="font-size:13px; font-weight:700;">{{ r.title }}</div>
+                      <div style="font-size:11.5px; color:#6a7288; margin-top:2px;">{{ r.date }} · {{ r.agent }} · {{ r.size }}</div>
+                    </div>
+                    <span style="padding:4px 9px; border-radius:14px; font-size:10.5px; font-weight:700; color:#fff; background:{{ r.tagColor }};">{{ r.tag }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : CORRECTION ======================= -->
+        <sc-if value="{{ scr.e_correction }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Demandes de correction</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">La modification des données reste du ressort exclusif de la BSTP-CI après vérification.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:16px;">
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; overflow:hidden;">
+              <div style="padding:16px 20px; border-bottom:1px solid #f0f1f5; font-weight:700; font-size:14px;">Historique des demandes</div>
+              <sc-for list="{{ corrections }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; border-bottom:1px solid #f0f1f5;">
+                  <div style="flex:1;">
+                    <div style="font-size:13.5px; font-weight:700;">{{ c.field }}</div>
+                    <div style="font-size:12px; color:#6a7288; margin-top:3px;"><span style="text-decoration:line-through;">{{ c.from }}</span> → <strong style="color:#1a2236;">{{ c.to }}</strong></div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span style="padding:5px 11px; border-radius:16px; font-size:11.5px; font-weight:700; color:{{ c.color }}; background:{{ c.bg }};">{{ c.status }}</span>
+                    <div style="font-size:11px; color:#9aa1b4; margin-top:5px; font-family:'IBM Plex Mono',monospace;">{{ c.date }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:22px;">
+              <h3 style="margin:0 0 16px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Nouvelle demande</h3>
+              <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"><span style="font-size:13px; font-weight:600;">Champ concerné</span><select style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px; background:#fff;"><option>Effectif salarié</option><option>Adresse du siège</option><option>Secteur d'activité</option><option>Coordonnées</option></select></label>
+              <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"><span style="font-size:13px; font-weight:600;">Nouvelle valeur</span><input placeholder="Saisissez la valeur corrigée" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px;" /></label>
+              <label style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;"><span style="font-size:13px; font-weight:600;">Justification</span><textarea rows="3" placeholder="Motif et pièce jointe éventuelle" style="padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea></label>
+              <button style="width:100%; padding:11px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">Soumettre la demande</button>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : KPI SECTORIELS ======================= -->
+        <sc-if value="{{ scr.e_kpi }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">KPI sectoriels — BTP</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Indicateurs issus du DATA HUB. Certains KPI sont réservés aux niveaux supérieurs.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px;">
+            <sc-for list="{{ kpiCards }}" as="k" hint-placeholder-count="4">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px; position:relative; overflow:hidden;">
+                <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ k.label }}</div>
+                <div style="font-family:'Archivo',sans-serif; font-size:26px; font-weight:800; letter-spacing:-0.5px; font-variant-numeric:tabular-nums;">{{ k.value }}</div>
+                <div style="font-size:12px; color:#6a7288; margin-top:6px;">{{ k.sub }}</div>
+                <sc-if value="{{ k.locked }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute; inset:0; background:rgba(244,245,248,0.72); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center;">
+                    <span style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#ef7d18;"><i class="ph-bold ph-lock-simple"></i>Platinium</span>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px;">
+            <h3 style="margin:0 0 20px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Répartition des entreprises par métier (indice de concurrence)</h3>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <sc-for list="{{ sectorBars }}" as="b" hint-placeholder-count="6">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <span style="width:130px; font-size:13px; font-weight:600;">{{ b.label }}</span>
+                  <div style="flex:1; height:10px; background:#eef0f4; border-radius:5px; overflow:hidden;"><div style="{{ b.barStyle }}"></div></div>
+                  <span style="width:44px; text-align:right; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;">{{ b.pct }}%</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : ABONNEMENT & PAIEMENT ======================= -->
+        <sc-if value="{{ scr.e_abonnement }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Abonnement & paiement</h1>
+          </div>
+
+          <!-- Étape choix des offres -->
+          <sc-if value="{{ psChoose }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
+              <sc-for list="{{ plans }}" as="p" hint-placeholder-count="4">
+                <div style="{{ p.cardStyle }}">
+                  <sc-if value="{{ p.current }}" hint-placeholder-val="{{ false }}">
+                    <span style="position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#1f2a6b; color:#fff; font-size:10.5px; font-weight:700; padding:4px 12px; border-radius:12px; white-space:nowrap;">OFFRE ACTUELLE</span>
+                  </sc-if>
+                  <div style="font-size:15px; font-weight:800; color:{{ p.accent }};">{{ p.name }}</div>
+                  <div style="margin:10px 0 4px;"><span style="font-size:24px; font-weight:800; font-variant-numeric:tabular-nums;">{{ p.price }}</span></div>
+                  <div style="font-size:12px; color:#6a7288; min-height:16px;">{{ p.period }}</div>
+                  <div style="height:1px; background:#f0f1f5; margin:16px 0;"></div>
+                  <div style="display:flex; flex-direction:column; gap:9px; flex:1;">
+                    <sc-for list="{{ p.feats }}" as="ft" hint-placeholder-count="4">
+                      <div style="display:flex; gap:8px; font-size:12.5px; color:#4a5266;"><i class="ph-bold ph-check" style="color:#3f9540; font-size:15px;"></i><span>{{ ft }}</span></div>
+                    </sc-for>
+                  </div>
+                  <button onClick="{{ p.onChoose }}" style="{{ p.chooseStyle }}">{{ p.chooseLabel }}</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- Étape paiement -->
+          <sc-if value="{{ psPay }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:16px; max-width:900px;">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px;">
+                <h3 style="margin:0 0 16px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Choisissez un moyen de paiement</h3>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <sc-for list="{{ payMethods }}" as="m" hint-placeholder-count="5">
+                    <div onClick="{{ m.onPick }}" style="{{ m.rowStyle }}">
+                      <div style="{{ m.radioStyle }}"></div>
+                      <span style="flex:1; font-size:13.5px; font-weight:600;">{{ m.label }}</span>
+                      <span style="font-size:10.5px; font-weight:800; color:#6a7288; background:#f4f5f8; padding:4px 8px; border-radius:6px; letter-spacing:0.5px;">{{ m.tag }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="margin-top:16px; display:flex; align-items:center; gap:8px; padding:12px 14px; background:#eaf4ea; border-radius:10px; font-size:12px; color:#2e7031;">
+                  <span>Aucune donnée de carte ni code mobile money n'est stockée — saisie exclusivement chez l'agrégateur certifié PCI-DSS.</span>
+                  <i class="ph-bold ph-lock-simple" style="order:-1; font-size:16px;"></i>
+                </div>
+              </div>
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px; align-self:start;">
+                <h3 style="margin:0 0 16px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Récapitulatif</h3>
+                <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0;"><span style="color:#6a7288;">Offre {{ selectedPlan.name }}</span><span style="font-weight:700;">{{ selectedPlan.price }}</span></div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid #f0f1f5;"><span style="color:#6a7288;">Période</span><span style="font-weight:600;">{{ selectedPlan.period }}</span></div>
+                <div style="display:flex; justify-content:space-between; font-size:15px; padding:14px 0 18px; font-weight:800;"><span>Total</span><span>{{ selectedPlan.price }} FCFA</span></div>
+                <button onClick="{{ confirmPay }}" style="width:100%; padding:13px; border:none; background:#ef7d18; color:#fff; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;">Payer maintenant</button>
+                <button onClick="{{ resetPay }}" style="width:100%; margin-top:8px; padding:10px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;">← Retour aux offres</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- Étape succès -->
+          <sc-if value="{{ psSuccess }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width:520px; margin:20px auto; background:#fff; border:1px solid #e5e8f0; border-radius:18px; padding:40px; text-align:center;">
+              <div style="width:72px; height:72px; border-radius:50%; background:#eaf4ea; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:40px; color:#3f9540;"><i class="ph-bold ph-check-circle"></i></div>
+              <h2 style="margin:0 0 8px; font-family:'Archivo',sans-serif; font-size:20px; font-weight:800;">Paiement confirmé</h2>
+              <p style="margin:0 0 6px; color:#6a7288; font-size:14px;">Votre abonnement <strong style="color:#1a2236;">{{ selectedPlan.name }}</strong> est activé automatiquement.</p>
+              <p style="margin:0 0 22px; font-size:12.5px; color:#9aa1b4; font-family:'IBM Plex Mono',monospace;">Reçu #TX-9842 · confirmé par webhook signé · reçu envoyé par e-mail</p>
+              <button onClick="{{ goFiche }}" style="padding:12px 24px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">Retour à ma fiche</button>
+            </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ENTREPRISE : ALERTES ======================= -->
+        <sc-if value="{{ scr.e_alertes }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:#ef7d18; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Espace Entreprise</div>
+              <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Alertes & notifications</h1>
+            </div>
+            <button style="padding:9px 15px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;">Tout marquer comme lu</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; max-width:760px;">
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4">
+              <div style="{{ a.rowStyle }}">
+                <div style="width:42px; height:42px; border-radius:10px; flex:0 0 42px; display:flex; align-items:center; justify-content:center; font-size:20px; color:{{ a.color }}; background:{{ a.bg }};"><i class="{{ a.iconClass }}"></i></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; font-weight:700;">{{ a.title }}</div>
+                  <div style="font-size:12.5px; color:#6a7288; margin-top:3px; line-height:1.5;">{{ a.body }}</div>
+                </div>
+                <span style="font-size:11px; color:#9aa1b4; white-space:nowrap;">{{ a.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : FILE DE VALIDATION ======================= -->
+        <sc-if value="{{ scr.a_validation }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#3f9540; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Administration BSTP-CI</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">File de validation</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Double validation : contrôles automatiques puis validation manuelle après visite terrain.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;">
+            <sc-for list="{{ adminStats }}" as="s" hint-placeholder-count="4">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px;">
+                <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ s.label }}</div>
+                <div style="font-family:'Archivo',sans-serif; font-size:28px; font-weight:800; letter-spacing:-0.5px; color:{{ s.color }};">{{ s.value }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:2.2fr 1fr 1fr 1.2fr 0.8fr; gap:12px; padding:14px 20px; background:#f8f9fc; border-bottom:1px solid #e5e8f0; font-size:11px; font-weight:700; color:#9aa1b4; text-transform:uppercase; letter-spacing:0.4px;">
+              <span>Entreprise</span><span>Type</span><span>Priorité</span><span>Statut</span><span>Reçu</span>
+            </div>
+            <sc-for list="{{ queue }}" as="q" hint-placeholder-count="5">
+              <div onClick="{{ q.onOpen }}" style="display:grid; grid-template-columns:2.2fr 1fr 1fr 1.2fr 0.8fr; gap:12px; padding:16px 20px; border-bottom:1px solid #f0f1f5; align-items:center; cursor:pointer;" style-hover="background:#f8f9fc;">
+                <div><div style="font-size:13.5px; font-weight:700;">{{ q.name }}</div><div style="font-size:11.5px; color:#9aa1b4; font-family:'IBM Plex Mono',monospace; margin-top:2px;">{{ q.ncc }} · {{ q.sector }}</div></div>
+                <span style="font-size:13px; color:#4a5266;">{{ q.type }}</span>
+                <span><span style="padding:4px 10px; border-radius:14px; font-size:11.5px; font-weight:700; color:{{ q.prioColor }}; background:{{ q.prioBg }};">{{ q.prio }}</span></span>
+                <span style="font-size:12.5px; font-weight:600; color:{{ q.statusColor }};">{{ q.status }}</span>
+                <span style="font-size:12px; color:#9aa1b4; font-family:'IBM Plex Mono',monospace;">{{ q.date }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : TRAITEMENT SOUMISSION ======================= -->
+        <sc-if value="{{ scr.a_soumission }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <button onClick="{{ goValidationBack }}" style="margin-bottom:16px; padding:8px 14px; border:1px solid #d6dae6; background:#fff; border-radius:8px; font-weight:600; font-size:12.5px; cursor:pointer; font-family:inherit;">← Retour à la file</button>
+          <div style="{{ decisionBanner }}"><i class="{{ decisionIconClass }}" style="font-size:18px;"></i><span>{{ decisionText }}</span></div>
+          <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:16px;">
+            <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:24px;">
+              <div style="display:flex; align-items:center; gap:16px; padding-bottom:18px; border-bottom:1px solid #f0f1f5; margin-bottom:18px;">
+                <div style="width:52px; height:52px; border-radius:12px; background:#eef1fb; color:#1f2a6b; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;">SL</div>
+                <div style="flex:1;">
+                  <div style="font-size:17px; font-weight:800;">Sahel Logistics SARL</div>
+                  <div style="font-size:12px; color:#6a7288; font-family:'IBM Plex Mono',monospace;">NCC CI-2021-B-3042 · Inscription</div>
+                </div>
+                <span style="padding:5px 12px; border-radius:16px; font-size:11.5px; font-weight:700; color:#c0392b; background:#fbecea;">Priorité haute</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; margin-bottom:20px;">
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase;">Secteur</div><div style="font-size:14px; font-weight:600; margin-top:3px;">Transport & logistique</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase;">Effectif déclaré</div><div style="font-size:14px; font-weight:600; margin-top:3px;">62 salariés</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase;">Région</div><div style="font-size:14px; font-weight:600; margin-top:3px;">Abidjan — Yopougon</div></div>
+                <div><div style="font-size:11px; color:#9aa1b4; font-weight:600; text-transform:uppercase;">Visite terrain</div><div style="font-size:14px; font-weight:600; margin-top:3px; color:#3f9540;">Effectuée le 05/07 — K. Traoré</div></div>
+              </div>
+              <h4 style="margin:0 0 12px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#6a7288;">Pièces déposées (antivirus)</h4>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <sc-for list="{{ subDocs }}" as="d" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; gap:12px; padding:11px 14px; border:1px solid #e5e8f0; border-radius:10px;">
+                    <span style="font-size:18px; color:#6a7288;"><i class="ph ph-file-pdf"></i></span>
+                    <span style="flex:1; font-size:13px; font-weight:600; font-family:'IBM Plex Mono',monospace;">{{ d.name }}</span>
+                    <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:{{ d.color }};"><i class="ph-bold ph-check-circle" style="font-size:14px;"></i>{{ d.status }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:22px;">
+                <h3 style="margin:0 0 14px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Contrôles automatiques</h3>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <sc-for list="{{ subChecks }}" as="c" hint-placeholder-count="4">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <div style="{{ c.iconStyle }}"><i class="{{ c.iconClass }}"></i></div>
+                      <span style="font-size:13px; font-weight:600;">{{ c.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:22px;">
+                <h3 style="margin:0 0 6px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:700;">Décision (validation manuelle)</h3>
+                <p style="margin:0 0 16px; font-size:12.5px; color:#6a7288;">Approbation ou rejet motivé — l'entreprise est notifiée automatiquement.</p>
+                <sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
+                  <textarea rows="3" placeholder="Commentaire / motif (obligatoire en cas de rejet)" style="width:100%; padding:11px 13px; border:1px solid #d6dae6; border-radius:10px; font-family:inherit; font-size:13px; resize:vertical; margin-bottom:12px; box-sizing:border-box;"></textarea>
+                  <div style="display:flex; gap:10px;">
+                    <button onClick="{{ reject }}" style="flex:1; padding:12px; border:1px solid #c0392b; background:#fff; color:#c0392b; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">Rejeter</button>
+                    <button onClick="{{ approve }}" style="flex:1; padding:12px; border:none; background:#3f9540; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">Approuver</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ reviewDecision }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ resetReview }}" style="width:100%; padding:11px; border:1px solid #d6dae6; background:#fff; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;">Annuler la décision</button>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : RAPPORTS DE VISITE ======================= -->
+        <sc-if value="{{ scr.a_rapports }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#3f9540; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Administration BSTP-CI</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Rapports & visites terrain</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Planification des visites et dépôt des rapports par les agents terrain.</p>
+          </div>
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 1.2fr; gap:12px; padding:14px 20px; background:#f8f9fc; border-bottom:1px solid #e5e8f0; font-size:11px; font-weight:700; color:#9aa1b4; text-transform:uppercase; letter-spacing:0.4px;">
+              <span>Entreprise</span><span>Agent</span><span>Zone</span><span>Date</span><span>Statut</span>
+            </div>
+            <sc-for list="{{ visites }}" as="v" hint-placeholder-count="4">
+              <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 1.2fr; gap:12px; padding:16px 20px; border-bottom:1px solid #f0f1f5; align-items:center;">
+                <span style="font-size:13.5px; font-weight:700;">{{ v.entreprise }}</span>
+                <span style="font-size:13px; color:#4a5266;">{{ v.agent }}</span>
+                <span style="font-size:13px; color:#4a5266;">{{ v.zone }}</span>
+                <span style="font-size:12.5px; color:#9aa1b4; font-family:'IBM Plex Mono',monospace;">{{ v.date }}</span>
+                <span><span style="padding:5px 11px; border-radius:16px; font-size:11.5px; font-weight:700; color:{{ v.color }}; background:{{ v.bg }};">{{ v.statut }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : SUIVI DES AGENTS ======================= -->
+        <sc-if value="{{ scr.a_agents }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#3f9540; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Administration BSTP-CI</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Suivi des agents</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Performances, activités et planification des visites par agent.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px;">
+            <sc-for list="{{ agents }}" as="a" hint-placeholder-count="4">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; padding:20px;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                  <div style="{{ a.avatarStyle }}">{{ a.init }}</div>
+                  <div style="flex:1;"><div style="font-size:15px; font-weight:800;">{{ a.name }}</div><div style="font-size:12px; color:#6a7288;">Zone : {{ a.zone }}</div></div>
+                  <div style="text-align:right;"><div style="font-family:'Archivo',sans-serif; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums;">{{ a.rate }}%</div><div style="font-size:10.5px; color:#9aa1b4; text-transform:uppercase; letter-spacing:0.4px;">Taux</div></div>
+                </div>
+                <div style="height:8px; background:#eef0f4; border-radius:4px; overflow:hidden; margin-bottom:16px;"><div style="{{ a.rateStyle }}"></div></div>
+                <div style="display:flex; gap:24px;">
+                  <div><div style="font-family:'Archivo',sans-serif; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">{{ a.done }}</div><div style="font-size:11px; color:#6a7288;">visites effectuées</div></div>
+                  <div><div style="font-family:'Archivo',sans-serif; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:#ef7d18;">{{ a.planned }}</div><div style="font-size:11px; color:#6a7288;">planifiées</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : BACK-OFFICE PAIEMENTS ======================= -->
+        <sc-if value="{{ scr.a_paiements }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px; font-weight:700; color:#3f9540; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Administration BSTP-CI</div>
+            <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Back-office paiements</h1>
+            <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Suivi des paiements, échecs, impayés et relances — rapprochement agrégateur.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;">
+            <sc-for list="{{ payStats }}" as="s" hint-placeholder-count="4">
+              <div style="background:#fff; border:1px solid #e5e8f0; border-radius:14px; padding:18px;">
+                <div style="font-size:12px; color:#6a7288; font-weight:600; margin-bottom:10px;">{{ s.label }}</div>
+                <div style="font-family:'Archivo',sans-serif; font-size:26px; font-weight:800; letter-spacing:-0.5px; color:{{ s.color }};">{{ s.value }}</div>
+                <div style="font-size:11.5px; color:#9aa1b4; margin-top:4px;">{{ s.unit }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:1fr 1.8fr 1.2fr 1fr 1fr; gap:12px; padding:14px 20px; background:#f8f9fc; border-bottom:1px solid #e5e8f0; font-size:11px; font-weight:700; color:#9aa1b4; text-transform:uppercase; letter-spacing:0.4px;">
+              <span>Transaction</span><span>Entreprise</span><span>Moyen</span><span>Montant</span><span>Statut</span>
+            </div>
+            <sc-for list="{{ transactions }}" as="t" hint-placeholder-count="5">
+              <div style="display:grid; grid-template-columns:1fr 1.8fr 1.2fr 1fr 1fr; gap:12px; padding:15px 20px; border-bottom:1px solid #f0f1f5; align-items:center;">
+                <div><div style="font-size:12.5px; font-weight:700; font-family:'IBM Plex Mono',monospace;">{{ t.id }}</div><div style="font-size:11px; color:#9aa1b4; margin-top:2px;">{{ t.date }}</div></div>
+                <span style="font-size:13px; font-weight:600;">{{ t.comp }}</span>
+                <span style="font-size:13px; color:#4a5266;">{{ t.method }}</span>
+                <span style="font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;">{{ t.amount }}</span>
+                <span><span style="padding:5px 11px; border-radius:16px; font-size:11.5px; font-weight:700; color:{{ t.color }}; background:{{ t.bg }};">{{ t.status }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======================= ADMIN : GESTION DES PROFILS ======================= -->
+        <sc-if value="{{ scr.a_profils }}" hint-placeholder-val="{{ false }}">
+        <div key="{{ screen }}" style="animation:fadeUp .35s ease both;">
+          <div style="margin-bottom:22px; display:flex; align-items:flex-start; justify-content:space-between;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:#3f9540; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Administration BSTP-CI</div>
+              <h1 style="margin:0; font-family:'Archivo',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.4px;">Gestion des profils</h1>
+              <p style="margin:6px 0 0; color:#6a7288; font-size:14px;">Comptes internes, rôles (RBAC) et authentification renforcée (Keycloak).</p>
+            </div>
+            <button style="padding:10px 16px; border:none; background:#1f2a6b; color:#fff; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;">+ Nouveau profil</button>
+          </div>
+          <div style="background:#fff; border:1px solid #e5e8f0; border-radius:16px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:1.8fr 1.6fr 1.8fr 1fr 1fr; gap:12px; padding:14px 20px; background:#f8f9fc; border-bottom:1px solid #e5e8f0; font-size:11px; font-weight:700; color:#9aa1b4; text-transform:uppercase; letter-spacing:0.4px;">
+              <span>Utilisateur</span><span>Rôle</span><span>E-mail</span><span>Sécurité</span><span>Statut</span>
+            </div>
+            <sc-for list="{{ profils }}" as="p" hint-placeholder-count="5">
+              <div style="display:grid; grid-template-columns:1.8fr 1.6fr 1.8fr 1fr 1fr; gap:12px; padding:14px 20px; border-bottom:1px solid #f0f1f5; align-items:center;">
+                <div style="display:flex; align-items:center; gap:12px;"><div style="{{ p.avatarStyle }}">{{ p.init }}</div><span style="font-size:13.5px; font-weight:700;">{{ p.name }}</span></div>
+                <span style="font-size:13px; color:#4a5266;">{{ p.role }}</span>
+                <span style="font-size:12.5px; color:#6a7288; font-family:'IBM Plex Mono',monospace;">{{ p.mail }}</span>
+                <span><span style="{{ p.mfaStyle }}">{{ p.mfaLabel }}</span></span>
+                <span><span style="{{ p.statusStyle }}">{{ p.statusLabel }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+    </main>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
+class Component extends DCLogic {
+  state = {
+    space: 'entreprise',
+    screen: 'login',
+    // login
+    loginSpace: 'entreprise',
+    // inscription form
+    step: 1,
+    form: { raison:'', ncc:'', forme:'SARL', secteur:'', effectif:'', region:'Abidjan', email:'', tel:'', activite:'' },
+    // payment
+    plan: null,
+    payMethod: 'om',
+    payStep: 'choose', // choose | pay | success
+    // admin submission review
+    reviewDecision: null, // approved | rejected
+  };
+
+  icon(key) {
+    const E = React.createElement;
+    const svg = (...c) => E('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round' }, c);
+    const P = (d, i) => E('path', { d, key:'p'+i });
+    const R = (x,y,w,h,rx,i) => E('rect', { x, y, width:w, height:h, rx, key:'r'+i });
+    const C = (cx,cy,r,i) => E('circle', { cx, cy, r, key:'c'+i });
+    const M = {
+      dash: () => svg(R(3,3,7,9,1,0),R(14,3,7,5,1,1),R(14,12,7,9,1,2),R(3,16,7,5,1,3)),
+      doc: () => svg(P('M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z',0),P('M14 2v6h6',1)),
+      upload: () => svg(P('M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4',0),P('M17 8l-5-5-5 5',1),P('M12 3v12',2)),
+      building: () => svg(R(4,2,16,20,1,0),P('M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1',1),P('M10 22v-4h4v4',2)),
+      edit: () => svg(P('M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7',0),P('M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z',1)),
+      chart: () => svg(P('M3 3v18h18',0),P('M7 14l3-4 3 3 5-7',1)),
+      card: () => svg(R(2,5,20,14,2,0),P('M2 10h20',1)),
+      bell: () => svg(P('M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9',0),P('M13.7 21a2 2 0 01-3.4 0',1)),
+      inbox: () => svg(P('M22 12h-6l-2 3h-4l-2-3H2',0),P('M5.5 5.5L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-6.5A2 2 0 0016.7 4H7.3a2 2 0 00-1.8 1.5z',1)),
+      check: () => svg(P('M9 11l3 3L22 4',0),P('M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11',1)),
+      map: () => svg(P('M9 3L3 5v16l6-2 6 2 6-2V3l-6 2-6-2z',0),P('M9 3v16M15 5v16',1)),
+      users: () => svg(P('M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2',0),C(9,7,4,1),P('M23 21v-2a4 4 0 00-3-3.87M16 3.13A4 4 0 0119 7',2)),
+      cash: () => svg(R(2,6,20,12,2,0),C(12,12,2.5,1),P('M6 12h.01M18 12h.01',2)),
+      shield: () => svg(P('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',0)),
+    };
+    return (M[key] || M.dash)();
+  }
+
+  go(screen) { this.setState({ screen }); document.querySelector('main')?.scrollTo(0,0); }
+
+  renderVals() {
+    const s = this.state;
+    const isEnt = s.space === 'entreprise';
+
+    const seg = (active) => ({
+      padding:'7px 14px', border:'none', borderRadius:'8px', cursor:'pointer',
+      fontFamily:'inherit', fontSize:'12.5px', fontWeight:700,
+      background: active ? '#1f2a6b' : 'transparent',
+      color: active ? '#fff' : '#6a7288',
+      transition:'all .15s',
+    });
+
+    const navItemStyle = (active) => ({
+      display:'flex', alignItems:'center', gap:'12px', width:'100%',
+      padding:'10px 12px', border:'none', borderRadius:'10px', cursor:'pointer',
+      fontFamily:'inherit', fontSize:'13.5px', fontWeight:600, textAlign:'left',
+      background: active ? '#eef1fb' : 'transparent',
+      color: active ? '#1f2a6b' : '#4a5266',
+      transition:'background .12s',
+    });
+    const badgeStyle = { background:'#ef7d18', color:'#fff', fontSize:'11px', fontWeight:700, minWidth:'20px', height:'20px', display:'flex', alignItems:'center', justifyContent:'center', borderRadius:'10px', padding:'0 6px' };
+
+    const PH = {
+      dash:'ph ph-squares-four', doc:'ph ph-file-text', upload:'ph ph-upload-simple', building:'ph ph-buildings',
+      edit:'ph ph-pencil-simple-line', chart:'ph ph-chart-line-up', card:'ph ph-credit-card', bell:'ph ph-bell',
+      inbox:'ph ph-tray', check:'ph ph-clipboard-text', map:'ph ph-map-trifold', users:'ph ph-users-three',
+      cash:'ph ph-money', shield:'ph ph-shield-check',
+    };
+    const mk = (id, label, iconKey, badge) => ({
+      label, iconClass: PH[iconKey], badge: badge || null, badgeStyle,
+      style: navItemStyle(s.screen === id),
+      onClick: () => this.go(id),
+    });
+
+    const entNav = [
+      mk('e_dash','Tableau de bord','dash'),
+      mk('e_inscription','Auto-enregistrement','edit'),
+      mk('e_pieces','Pièces justificatives','upload'),
+      mk('e_fiche','Ma fiche & rapports','building'),
+      mk('e_correction','Demandes de correction','doc'),
+      mk('e_kpi','KPI sectoriels','chart'),
+      mk('e_abonnement','Abonnement & paiement','card'),
+      mk('e_alertes','Alertes','bell', 3),
+    ];
+    const admNav = [
+      mk('a_validation','File de validation','inbox', 12),
+      mk('a_soumission','Traitement soumission','check'),
+      mk('a_rapports','Rapports de visite','map'),
+      mk('a_agents','Suivi des agents','users'),
+      mk('a_paiements','Back-office paiements','cash'),
+      mk('a_profils','Gestion des profils','shield'),
+    ];
+
+    const dashStats = [
+      { label:'Vues de ma fiche (30 j)', value:'1 284', delta:'▲ 18% vs mois préc.', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'} },
+      { label:'Apparitions recherche', value:'642', delta:'▲ 9%', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#3f9540',marginTop:'6px'} },
+      { label:'Rapports disponibles', value:'3', delta:'1 nouveau', deltaStyle:{fontSize:'12px',fontWeight:700,color:'#ef7d18',marginTop:'6px'} },
+      { label:'Jours avant échéance', value:'248', delta:'Abonnement Premium', deltaStyle:{fontSize:'12px',fontWeight:600,color:'#6a7288',marginTop:'6px'} },
+    ];
+    const activity = [
+      { dot:'#3f9540', title:'Fiche entreprise validée par la BSTP-CI', meta:'Agent : K. Traoré — visite terrain du 02/07', date:'04 JUIL' },
+      { dot:'#1f2a6b', title:'Rapport de diagnostic déposé', meta:'Diagnostic_technique_2026.pdf — 2,4 Mo', date:'02 JUIL' },
+      { dot:'#ef7d18', title:'Demande de correction en attente', meta:'Mise à jour de l\'effectif salarié', date:'28 JUIN' },
+      { dot:'#9aa1b4', title:'Abonnement Premium renouvelé', meta:'Paiement Orange Money — reçu #TX-9841', date:'12 JUIN' },
+    ];
+
+    return {
+      screen: s.screen,
+      scr: {
+        login: s.screen==='login',
+        e_dash: s.screen==='e_dash', e_inscription: s.screen==='e_inscription', e_pieces: s.screen==='e_pieces',
+        e_fiche: s.screen==='e_fiche', e_correction: s.screen==='e_correction', e_kpi: s.screen==='e_kpi',
+        e_abonnement: s.screen==='e_abonnement', e_alertes: s.screen==='e_alertes',
+        a_validation: s.screen==='a_validation', a_soumission: s.screen==='a_soumission', a_rapports: s.screen==='a_rapports',
+        a_agents: s.screen==='a_agents', a_paiements: s.screen==='a_paiements', a_profils: s.screen==='a_profils',
+      },
+      appShell: s.screen !== 'login',
+      segEntStyle: seg(isEnt), segAdmStyle: seg(!isEnt),
+      toEntreprise: () => this.setState({ space:'entreprise', screen:'e_dash' }, ()=>document.querySelector('main')?.scrollTo(0,0)),
+      toAdmin: () => this.setState({ space:'admin', screen:'a_validation' }, ()=>document.querySelector('main')?.scrollTo(0,0)),
+      logout: () => this.setState({ screen:'login', loginSpace: s.space, reviewDecision:null }),
+
+      // ---------- CONNEXION ----------
+      loginIsEnt: s.loginSpace==='entreprise', loginIsAdm: s.loginSpace==='admin',
+      loginSegEntStyle: seg(s.loginSpace==='entreprise'), loginSegAdmStyle: seg(s.loginSpace==='admin'),
+      setLoginEnt: () => this.setState({ loginSpace:'entreprise' }),
+      setLoginAdm: () => this.setState({ loginSpace:'admin' }),
+      loginTitle: s.loginSpace==='entreprise' ? 'Bon retour' : 'Connexion administration',
+      loginSubtitle: s.loginSpace==='entreprise' ? 'Connectez-vous avec votre NCC pour accéder à votre espace.' : 'Réservé aux agents et administrateurs BSTP-CI.',
+      loginStats: [
+        { value:'2 847', label:'entreprises référencées' },
+        { value:'38 400', label:'emplois recensés' },
+        { value:'5', label:'régions couvertes' },
+      ],
+      doLogin: () => this.setState({
+        space: s.loginSpace,
+        screen: s.loginSpace==='entreprise' ? 'e_dash' : 'a_validation',
+      }),
+      goInscriptionFromLogin: () => this.setState({ space:'entreprise', screen:'e_inscription' }),
+
+      navGroupLabel: isEnt ? 'Espace Entreprise' : 'Administration BSTP-CI',
+      navItems: isEnt ? entNav : admNav,
+
+      userName: isEnt ? 'IvoireConstruct SARL' : 'K. Traoré',
+      userRole: isEnt ? 'Compte entreprise · Premium' : 'Agent validation · BSTP-CI',
+
+      compName: 'IvoireConstruct',
+
+      dashStats, activity,
+
+      dashActions: [
+        { iconClass:'ph ph-upload-simple', label:'Déposer une pièce justificative', onClick:()=>this.go('e_pieces') },
+        { iconClass:'ph ph-chart-line-up', label:'Consulter les KPI sectoriels', onClick:()=>this.go('e_kpi') },
+        { iconClass:'ph ph-credit-card', label:'Gérer mon abonnement', onClick:()=>this.go('e_abonnement') },
+      ].map(a => ({ ...a, tileStyle:{ width:'40px', height:'40px', flex:'0 0 40px', borderRadius:'10px', display:'flex', alignItems:'center', justifyContent:'center', background:'#f4f5f8', color:'#4a5266', fontSize:'20px' } })),
+
+      // nav helpers reused by dashboard buttons
+      goCorrection: () => this.go('e_correction'),
+      goFiche: () => this.go('e_fiche'),
+      goPieces: () => this.go('e_pieces'),
+      goKpi: () => this.go('e_kpi'),
+      goAbonnement: () => this.go('e_abonnement'),
+      goAlertes: () => this.go(isEnt ? 'e_alertes' : 'a_validation'),
+
+      // ---------- INSCRIPTION (multi-étapes) ----------
+      form: s.form,
+      f: {
+        raison: e => this.setField('raison', e.target.value),
+        ncc: e => this.setField('ncc', e.target.value),
+        forme: e => this.setField('forme', e.target.value),
+        secteur: e => this.setField('secteur', e.target.value),
+        effectif: e => this.setField('effectif', e.target.value),
+        region: e => this.setField('region', e.target.value),
+        email: e => this.setField('email', e.target.value),
+        tel: e => this.setField('tel', e.target.value),
+        activite: e => this.setField('activite', e.target.value),
+      },
+      step: s.step,
+      stepper: [
+        { n:1, label:'Identité' }, { n:2, label:'Activité' }, { n:3, label:'Coordonnées' },
+        { n:4, label:'Pièces' }, { n:5, label:'Récapitulatif' },
+      ].map(x => ({
+        ...x,
+        circleStyle: {
+          width:'34px', height:'34px', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center',
+          fontWeight:700, fontSize:'14px', flex:'0 0 34px',
+          background: s.step > x.n ? '#3f9540' : s.step === x.n ? '#1f2a6b' : '#e5e8f0',
+          color: s.step >= x.n ? '#fff' : '#9aa1b4',
+        },
+        labelStyle: { fontSize:'12.5px', fontWeight: s.step===x.n?700:600, color: s.step>=x.n ? '#1a2236' : '#9aa1b4' },
+        mark: s.step > x.n ? React.createElement('i',{className:'ph-bold ph-check'}) : String(x.n),
+      })),
+      st1: s.step===1, st2: s.step===2, st3: s.step===3, st4: s.step===4, st5: s.step===5,
+      canPrev: s.step>1, isLast: s.step===5,
+      nextBtnStyle: s.step===5
+        ? { display:'none' }
+        : { padding:'11px 22px', border:'none', background:'#1f2a6b', color:'#fff', borderRadius:'10px', fontWeight:700, fontSize:'13px', cursor:'pointer', fontFamily:'inherit' },
+      nextLabel: s.step===5 ? 'Soumettre pour validation' : 'Continuer',
+      nextStep: () => this.setState(p => ({ step: Math.min(5, p.step+1) }), ()=>document.querySelector('main')?.scrollTo(0,0)),
+      prevStep: () => this.setState(p => ({ step: Math.max(1, p.step-1) })),
+      submitInscription: () => this.go('e_dash'),
+      recap: [
+        { k:'Raison sociale', v: s.form.raison || 'IvoireConstruct SARL' },
+        { k:'NCC', v: s.form.ncc || 'CI-2019-A-1847' },
+        { k:'Forme juridique', v: s.form.forme },
+        { k:'Secteur', v: s.form.secteur || 'BTP — Gros œuvre' },
+        { k:'Effectif', v: (s.form.effectif || '48') + ' salariés' },
+        { k:'Région', v: s.form.region },
+        { k:'E-mail', v: s.form.email || 'contact@ivoireconstruct.ci' },
+        { k:'Téléphone', v: s.form.tel || '+225 07 00 00 00' },
+      ],
+
+      // ---------- PIÈCES ----------
+      pieces: [
+        { name:'Registre de commerce (RCCM)', file:'RCCM_2024.pdf', size:'1,2 Mo', status:'Analysé — sain', color:'#3f9540', bg:'#eaf4ea', iconClass:'ph-bold ph-check-circle' },
+        { name:'Attestation de régularité fiscale', file:'DGI_attestation.pdf', size:'0,8 Mo', status:'Analysé — sain', color:'#3f9540', bg:'#eaf4ea', iconClass:'ph-bold ph-check-circle' },
+        { name:'Dossier technique / références', file:'References_chantiers.pdf', size:'4,1 Mo', status:'Analyse antivirus…', color:'#ef7d18', bg:'#fdf1e5', iconClass:'ph ph-circle-notch' },
+        { name:'Fiche d\'adhésion signée', file:'—', size:'—', status:'À déposer', color:'#9aa1b4', bg:'#f4f5f8', iconClass:'ph ph-plus' },
+      ],
+
+      // ---------- FICHE / RAPPORTS ----------
+      ficheReports: [
+        { title:'Rapport de visite terrain', date:'02/07/2026', agent:'K. Traoré', size:'2,4 Mo', tag:'Nouveau', tagColor:'#ef7d18' },
+        { title:'Diagnostic technique', date:'02/07/2026', agent:'BSTP-CI', size:'1,9 Mo', tag:'Validé', tagColor:'#3f9540' },
+        { title:'Attestation de labellisation', date:'15/05/2026', agent:'BSTP-CI', size:'0,3 Mo', tag:'Validé', tagColor:'#3f9540' },
+      ],
+
+      // ---------- CORRECTION ----------
+      corrections: [
+        { field:'Effectif salarié', from:'42', to:'48', status:'En attente', color:'#ef7d18', bg:'#fdf1e5', date:'28/06/2026' },
+        { field:'Adresse du siège', from:'Cocody', to:'Marcory Zone 4', status:'Validée', color:'#3f9540', bg:'#eaf4ea', date:'10/06/2026' },
+        { field:'Secteur secondaire', from:'—', to:'Génie civil', status:'Rejetée — pièce manquante', color:'#c0392b', bg:'#fbecea', date:'02/06/2026' },
+      ],
+
+      // ---------- KPI SECTORIELS ----------
+      kpiCards: [
+        { label:'Entreprises du secteur BTP', value:'2 847', sub:'Abidjan : 1 612', locked:false },
+        { label:'Emplois recensés (secteur)', value:'38 400', sub:'+6,2% sur 12 mois', locked:false },
+        { label:'Contrats de sous-traitance', value:'1 156', sub:'Volume estimé 42 Mds FCFA', locked:true },
+        { label:'Part de marché estimée', value:'••••', sub:'Réservé niveau Platinium', locked:true },
+      ],
+      sectorBars: [
+        { label:'Gros œuvre', pct:82 }, { label:'Second œuvre', pct:64 }, { label:'Génie civil', pct:71 },
+        { label:'VRD', pct:48 }, { label:'Électricité', pct:56 }, { label:'Plomberie', pct:39 },
+      ].map(b => ({ ...b, barStyle:{ width:b.pct+'%', height:'100%', background:'linear-gradient(90deg,#1f2a6b,#3a4bb0)', borderRadius:'5px' } })),
+
+      // ---------- ABONNEMENT / PAIEMENT ----------
+      plans: [
+        { id:'enregistree', name:'Enregistrée', price:'Gratuit', period:'', feats:['Fiche entreprise', 'Visible dans l\'annuaire', 'Dépôt de pièces'], current:false, accent:'#9aa1b4' },
+        { id:'adherente', name:'Adhérente', price:'50 000', period:'FCFA / an', feats:['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées'], current:false, accent:'#3f9540' },
+        { id:'premium', name:'Premium', price:'150 000', period:'FCFA / an', feats:['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic'], current:true, accent:'#1f2a6b' },
+        { id:'platinium', name:'Platinium', price:'400 000', period:'FCFA / an', feats:['Tout Premium', 'Mise en avant recherche', 'Export de données', 'Accompagnement dédié'], current:false, accent:'#ef7d18' },
+      ].map(p => ({
+        ...p,
+        cardStyle: {
+          border: p.current ? '2px solid #1f2a6b' : '1px solid #e5e8f0', borderRadius:'16px', padding:'22px',
+          background:'#fff', position:'relative', display:'flex', flexDirection:'column',
+        },
+        chooseStyle: {
+          marginTop:'16px', padding:'11px', borderRadius:'10px', border:'none', cursor:'pointer', fontFamily:'inherit',
+          fontWeight:700, fontSize:'13px',
+          background: p.current ? '#eef0f4' : p.accent, color: p.current ? '#6a7288' : '#fff',
+        },
+        chooseLabel: p.current ? 'Offre actuelle' : 'Choisir cette offre',
+        onChoose: () => p.current ? null : this.setState({ plan:p, payStep:'pay', screen:'e_abonnement' }),
+      })),
+      payMethods: [
+        { id:'om', label:'Orange Money', tag:'OM' }, { id:'mtn', label:'MTN Mobile Money', tag:'MTN' },
+        { id:'moov', label:'Moov Money', tag:'MOOV' }, { id:'wave', label:'Wave', tag:'WAVE' },
+        { id:'card', label:'Carte bancaire (Visa / Mastercard)', tag:'VISA' },
+      ].map(m => ({
+        ...m,
+        rowStyle: {
+          display:'flex', alignItems:'center', gap:'12px', padding:'13px 16px', borderRadius:'12px', cursor:'pointer',
+          border: s.payMethod===m.id ? '2px solid #1f2a6b' : '1px solid #e5e8f0', background: s.payMethod===m.id ? '#f5f7ff' : '#fff',
+        },
+        onPick: () => this.setState({ payMethod:m.id }),
+        radioStyle: { width:'18px', height:'18px', borderRadius:'50%', flex:'0 0 18px', border: s.payMethod===m.id ? '5px solid #1f2a6b' : '2px solid #c8cdda' },
+      })),
+      payStep: s.payStep,
+      selectedPlan: s.plan || { name:'Premium', price:'150 000', period:'FCFA / an', accent:'#1f2a6b' },
+      psChoose: s.payStep==='choose', psPay: s.payStep==='pay', psSuccess: s.payStep==='success',
+      startPay: () => this.setState({ payStep:'pay' }),
+      confirmPay: () => this.setState({ payStep:'success' }),
+      resetPay: () => this.setState({ payStep:'choose', plan:null }),
+
+      // ---------- ALERTES ----------
+      alerts: [
+        { iconClass:'ph-bold ph-check-circle', color:'#3f9540', bg:'#eaf4ea', title:'Votre fiche a été validée', body:'La BSTP-CI a validé votre fiche après la visite terrain du 02/07.', time:'Il y a 2 h', unread:true },
+        { iconClass:'ph ph-file-text', color:'#1f2a6b', bg:'#eef1fb', title:'Nouveau rapport disponible', body:'Le rapport de diagnostic technique est consultable dans « Ma fiche ».', time:'Il y a 5 h', unread:true },
+        { iconClass:'ph ph-warning', color:'#ef7d18', bg:'#fdf1e5', title:'Abonnement — échéance dans 30 jours', body:'Renouvelez votre offre Premium avant le 12/03/2027.', time:'Hier', unread:true },
+        { iconClass:'ph ph-credit-card', color:'#6a7288', bg:'#f4f5f8', title:'Paiement confirmé', body:'Reçu #TX-9841 — Orange Money — 150 000 FCFA.', time:'12 juin', unread:false },
+      ].map(a => ({ ...a, rowStyle:{ display:'flex', gap:'14px', padding:'16px', borderRadius:'12px', background: a.unread ? '#fbfcfe' : '#fff', border:'1px solid #e5e8f0' } })),
+
+      // ================= ADMIN =================
+      adminStats: [
+        { label:'En attente de validation', value:'12', color:'#ef7d18' },
+        { label:'Validées ce mois', value:'87', color:'#3f9540' },
+        { label:'Visites planifiées', value:'9', color:'#1f2a6b' },
+        { label:'Délai moyen de traitement', value:'3,2 j', color:'#1a2236' },
+      ],
+      queue: [
+        { ncc:'CI-2021-B-3042', name:'Sahel Logistics SARL', type:'Inscription', sector:'Transport', prio:'Haute', prioColor:'#c0392b', prioBg:'#fbecea', status:'Visite effectuée', statusColor:'#3f9540', date:'05/07' },
+        { ncc:'CI-2019-A-1847', name:'IvoireConstruct SARL', type:'Mise à jour', sector:'BTP', prio:'Normale', prioColor:'#6a7288', prioBg:'#f4f5f8', status:'À vérifier', statusColor:'#ef7d18', date:'04/07' },
+        { ncc:'CI-2022-C-5511', name:'AgroPlus CI', type:'Inscription', sector:'Agro-industrie', prio:'Haute', prioColor:'#c0392b', prioBg:'#fbecea', status:'Visite planifiée', statusColor:'#1f2a6b', date:'04/07' },
+        { ncc:'CI-2020-A-2290', name:'TechnoServ SA', type:'Inscription', sector:'Services num.', prio:'Normale', prioColor:'#6a7288', prioBg:'#f4f5f8', status:'À vérifier', statusColor:'#ef7d18', date:'03/07' },
+        { ncc:'CI-2023-D-6120', name:'Port Bâtir SARL', type:'Mise à jour', sector:'BTP', prio:'Basse', prioColor:'#6a7288', prioBg:'#f4f5f8', status:'À vérifier', statusColor:'#ef7d18', date:'02/07' },
+      ].map(q => ({ ...q, onOpen: () => this.go('a_soumission') })),
+
+      reviewDecision: s.reviewDecision,
+      isPending: !s.reviewDecision, isApproved: s.reviewDecision==='approved', isRejected: s.reviewDecision==='rejected',
+      approve: () => this.setState({ reviewDecision:'approved' }),
+      reject: () => this.setState({ reviewDecision:'rejected' }),
+      resetReview: () => this.setState({ reviewDecision:null }),
+      goValidationBack: () => this.setState({ reviewDecision:null, screen:'a_validation' }),
+      decisionBanner: s.reviewDecision==='approved'
+        ? { display:'flex', alignItems:'center', gap:'10px', padding:'14px 18px', borderRadius:'12px', background:'#eaf4ea', color:'#2e7031', fontSize:'13px', fontWeight:700, marginBottom:'18px' }
+        : s.reviewDecision==='rejected'
+        ? { display:'flex', alignItems:'center', gap:'10px', padding:'14px 18px', borderRadius:'12px', background:'#fbecea', color:'#c0392b', fontSize:'13px', fontWeight:700, marginBottom:'18px' }
+        : { display:'none' },
+      decisionIconClass: s.reviewDecision==='approved' ? 'ph-bold ph-check-circle' : s.reviewDecision==='rejected' ? 'ph-bold ph-x-circle' : '',
+      decisionText: s.reviewDecision==='approved' ? 'Soumission approuvée — l\'entreprise a été notifiée par e-mail.' : s.reviewDecision==='rejected' ? 'Soumission rejetée — motif transmis à l\'entreprise.' : '',
+
+      subDocs: [
+        { name:'RCCM_2024.pdf', status:'Sain', color:'#3f9540' },
+        { name:'DGI_attestation.pdf', status:'Sain', color:'#3f9540' },
+        { name:'References_chantiers.pdf', status:'Sain', color:'#3f9540' },
+      ],
+      subChecks: [
+        { label:'Format des champs', ok:true }, { label:'NCC unique dans le référentiel', ok:true },
+        { label:'Cohérence secteur / activité', ok:true }, { label:'Visite terrain effectuée', ok:true },
+      ].map(c => ({ ...c, iconClass: c.ok ? 'ph-bold ph-check' : 'ph ph-circle-notch', iconStyle:{ width:'22px', height:'22px', borderRadius:'50%', flex:'0 0 22px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', color:'#fff', background: c.ok ? '#3f9540' : '#ef7d18' } })),
+
+      visites: [
+        { entreprise:'Sahel Logistics SARL', agent:'K. Traoré', zone:'Yopougon', date:'05/07/2026', statut:'Rapport déposé', color:'#3f9540', bg:'#eaf4ea' },
+        { entreprise:'AgroPlus CI', agent:'M. Koné', zone:'Bouaké', date:'08/07/2026', statut:'Planifiée', color:'#1f2a6b', bg:'#eef1fb' },
+        { entreprise:'TechnoServ SA', agent:'K. Traoré', zone:'Plateau', date:'09/07/2026', statut:'Planifiée', color:'#1f2a6b', bg:'#eef1fb' },
+        { entreprise:'Port Bâtir SARL', agent:'A. Bamba', zone:'Marcory', date:'01/07/2026', statut:'En retard', color:'#c0392b', bg:'#fbecea' },
+      ],
+
+      agents: [
+        { name:'K. Traoré', init:'KT', zone:'Abidjan Sud', done:34, planned:6, rate:96, color:'#1f2a6b' },
+        { name:'M. Koné', init:'MK', zone:'Centre', done:28, planned:4, rate:92, color:'#3f9540' },
+        { name:'A. Bamba', init:'AB', zone:'Abidjan Nord', done:22, planned:5, rate:78, color:'#ef7d18' },
+        { name:'F. Diallo', init:'FD', zone:'San-Pédro', done:19, planned:3, rate:88, color:'#8e44ad' },
+      ].map(a => ({ ...a, avatarStyle:{ width:'38px', height:'38px', borderRadius:'10px', background:a.color, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700, fontSize:'13px' }, rateStyle:{ width:a.rate+'%', height:'100%', background: a.rate>=90?'#3f9540':a.rate>=80?'#ef7d18':'#c0392b', borderRadius:'4px' } })),
+
+      payStats: [
+        { label:'Encaissé ce mois', value:'4,2 M', unit:'FCFA', color:'#3f9540' },
+        { label:'Taux de conversion', value:'62%', unit:'souscriptions', color:'#1f2a6b' },
+        { label:'Paiements échoués', value:'7', unit:'à relancer', color:'#ef7d18' },
+        { label:'Impayés / échéances', value:'3', unit:'relances envoyées', color:'#c0392b' },
+      ],
+      transactions: [
+        { id:'TX-9842', comp:'IvoireConstruct SARL', method:'Orange Money', amount:'150 000', status:'Confirmé', color:'#3f9540', bg:'#eaf4ea', date:'07/07 · 14:22' },
+        { id:'TX-9841', comp:'AgroPlus CI', method:'Wave', amount:'50 000', status:'Confirmé', color:'#3f9540', bg:'#eaf4ea', date:'07/07 · 11:08' },
+        { id:'TX-9840', comp:'Sahel Logistics', method:'Carte Visa', amount:'400 000', status:'Échoué', color:'#c0392b', bg:'#fbecea', date:'06/07 · 17:45' },
+        { id:'TX-9839', comp:'TechnoServ SA', method:'MTN MoMo', amount:'150 000', status:'En attente', color:'#ef7d18', bg:'#fdf1e5', date:'06/07 · 09:30' },
+        { id:'TX-9838', comp:'Port Bâtir SARL', method:'Moov Money', amount:'50 000', status:'Confirmé', color:'#3f9540', bg:'#eaf4ea', date:'05/07 · 16:12' },
+      ],
+
+      profils: [
+        { name:'K. Traoré', role:'Agent terrain', init:'KT', color:'#1f2a6b', mail:'k.traore@bstp.ci', mfa:true, active:true },
+        { name:'M. Koné', role:'Agent terrain', init:'MK', color:'#3f9540', mail:'m.kone@bstp.ci', mfa:true, active:true },
+        { name:'S. Ouattara', role:'Administrateur fonctionnel', init:'SO', color:'#ef7d18', mail:'s.ouattara@bstp.ci', mfa:true, active:true },
+        { name:'D. Yao', role:'Direction Générale', init:'DY', color:'#8e44ad', mail:'d.yao@bstp.ci', mfa:true, active:true },
+        { name:'R. Coulibaly', role:'Administrateur technique', init:'RC', color:'#16a085', mail:'r.coulibaly@bstp.ci', mfa:true, active:false },
+      ].map(p => ({ ...p, avatarStyle:{ width:'38px', height:'38px', borderRadius:'10px', background:p.color, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700, fontSize:'13px' },
+        mfaStyle:{ padding:'4px 10px', borderRadius:'14px', fontSize:'11px', fontWeight:700, color: p.mfa?'#2e7031':'#9aa1b4', background: p.mfa?'#eaf4ea':'#f4f5f8' },
+        statusStyle:{ padding:'4px 10px', borderRadius:'14px', fontSize:'11px', fontWeight:700, color: p.active?'#1f2a6b':'#9aa1b4', background: p.active?'#eef1fb':'#f4f5f8' },
+        mfaLabel: p.mfa?'MFA activé':'MFA inactif', statusLabel: p.active?'Actif':'Suspendu' })),
+    };
+  }
+
+  setField(k, v) { this.setState(p => ({ form: { ...p.form, [k]: v } })); }
+}
+</script>
+</body>
+</html>
