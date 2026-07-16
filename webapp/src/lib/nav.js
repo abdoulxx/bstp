@@ -1,6 +1,5 @@
 export const entNav = [
   { to: '/entreprise/dashboard', label: 'Tableau de bord', icon: 'SquaresFour' },
-  { to: '/entreprise/inscription', label: 'Auto-enregistrement', icon: 'PencilSimpleLine' },
   { to: '/entreprise/pieces', label: 'Pièces justificatives', icon: 'UploadSimple' },
   { to: '/entreprise/fiche', label: 'Ma fiche & rapports', icon: 'Buildings' },
   { to: '/entreprise/correction', label: 'Demandes de correction', icon: 'FileText' },

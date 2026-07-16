@@ -5,7 +5,7 @@ import Icon from './Icon.jsx'
 export default function StatCard({ icon, iconBg, iconColor, label, value, sub, subColor, onClick, chart, locked, onUnlock }) {
   return (
     <Card
-      className={`p-4.5 relative overflow-hidden ${onClick ? 'cursor-pointer' : ''}`}
+      className={`p-4.5 relative overflow-hidden h-full flex flex-col ${onClick ? 'cursor-pointer' : ''}`}
       onClick={onClick}
     >
       <div className="flex items-start justify-between gap-2">

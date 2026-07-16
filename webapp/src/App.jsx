@@ -40,9 +40,12 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login onLogin={() => setIsLoggedIn(true)} />} />
 
+      {/* Auto-enregistrement : formulaire public, une entreprise pas encore inscrite n'a pas de session
+          ni de coquille applicative (pas de sidebar/topbar) — elle n'existe pas encore dans le système. */}
+      <Route path="/entreprise/inscription" element={<EInscription onSubmitted={() => setIsLoggedIn(true)} />} />
+
       <Route path="/entreprise" element={<Protected isLoggedIn={isLoggedIn} space="entreprise" onLogout={() => setIsLoggedIn(false)} />}>
         <Route path="dashboard" element={<EDashboard />} />
-        <Route path="inscription" element={<EInscription />} />
         <Route path="pieces" element={<EPieces />} />
         <Route path="fiche" element={<EFiche />} />
         <Route path="correction" element={<ECorrection />} />

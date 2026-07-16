@@ -137,10 +137,10 @@ export default function Login({ onLogin }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => { onLogin(); navigate('/entreprise/inscription') }}
+                  onClick={() => navigate('/entreprise/inscription')}
                   className="w-full py-3 rounded-[10px] border border-[#d6dae6] bg-white text-navy font-bold text-[13px] cursor-pointer hover:border-navy"
                 >
-                  Créer mon compte entreprise
+                  Enregistrer mon entreprise
                 </button>
               </>
             )}
