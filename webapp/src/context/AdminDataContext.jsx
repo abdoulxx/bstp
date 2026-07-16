@@ -1,0 +1,41 @@
+import { createContext, useContext, useMemo, useState } from 'react'
+import { buildQueue, buildVisites, buildAgents, buildTransactions } from '../data/admin.js'
+
+const AdminDataContext = createContext(null)
+
+export function AdminDataProvider({ children }) {
+  const [decisions, setDecisions] = useState({}) // ncc -> 'approved' | 'rejected'
+  const [submittedReports, setSubmittedReports] = useState({}) // ncc -> report
+  const [txActions, setTxActions] = useState({}) // id -> { relanceSentAt, refundedAt }
+  const [selectedVisitNcc, setSelectedVisitNcc] = useState(null) // shared so "Suivi des agents" can deep-link into a visit
+
+  const queue = useMemo(() => buildQueue(), [])
+  const visites = useMemo(() => buildVisites(submittedReports), [submittedReports])
+  const agents = useMemo(() => buildAgents(visites), [visites])
+  const transactions = useMemo(() => buildTransactions(txActions), [txActions])
+
+  const approve = (ncc) => setDecisions((d) => ({ ...d, [ncc]: 'approved' }))
+  const reject = (ncc) => setDecisions((d) => ({ ...d, [ncc]: 'rejected' }))
+  const resetDecision = (ncc) => setDecisions((d) => { const c = { ...d }; delete c[ncc]; return c })
+
+  const submitReport = (ncc, report) => setSubmittedReports((r) => ({ ...r, [ncc]: report }))
+
+  const sendRelance = (id) => setTxActions((a) => ({ ...a, [id]: { ...(a[id] || {}), relanceSentAt: '10/07/2026' } }))
+  const refundTx = (id) => setTxActions((a) => ({ ...a, [id]: { ...(a[id] || {}), refundedAt: '10/07/2026' } }))
+
+  const value = {
+    queue, decisions, approve, reject, resetDecision,
+    visites, submitReport,
+    selectedVisitNcc, openVisit: setSelectedVisitNcc, closeVisit: () => setSelectedVisitNcc(null),
+    agents,
+    transactions, sendRelance, refundTx,
+  }
+
+  return <AdminDataContext.Provider value={value}>{children}</AdminDataContext.Provider>
+}
+
+export function useAdminData() {
+  const ctx = useContext(AdminDataContext)
+  if (!ctx) throw new Error('useAdminData must be used within AdminDataProvider')
+  return ctx
+}
