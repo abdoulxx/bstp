@@ -15,4 +15,6 @@ export const admNav = [
   { to: '/admin/agents', label: 'Suivi des agents', icon: 'UsersThree' },
   { to: '/admin/paiements', label: 'Back-office paiements', icon: 'Money' },
   { to: '/admin/profils', label: 'Gestion des profils', icon: 'ShieldCheck' },
+  { to: '/admin/abonnement', label: 'Gestion abonnement', icon: 'CreditCard' },
+  { to: '/admin/parametres', label: 'Paramètres', icon: 'GearSix' },
 ]

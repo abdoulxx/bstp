@@ -9,17 +9,9 @@ import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { profils as seedProfils } from '../../data/admin.js'
 
 const ROLES = ['Agent terrain', 'Administrateur fonctionnel', 'Administrateur technique', 'Direction Générale']
-const ROLE_PERMISSIONS = {
-  'Agent terrain': "Rapports de visite (ses visites assignées), consultation des dossiers en attente",
-  'Administrateur fonctionnel': 'File de validation, back-office paiements, gestion des profils',
-  'Administrateur technique': 'Exploitation des conteneurs, supervision, sauvegardes et restauration',
-  'Direction Générale': 'Tableau de bord consolidé et KPI — accès en lecture seule',
-}
-const AVATAR_COLORS = ['#1f2a6b', '#3f9540', '#ef7d18', '#8e44ad', '#16a085', '#c0392b']
 const STATUS_OPTIONS = ['Tous', 'Actif', 'Suspendu']
 const ROLE_OPTIONS = ['Tous', ...ROLES]
 
-const initials = (name) => name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()
 const emptyDraft = { name: '', role: ROLES[0], mail: '', mfa: true, active: true }
 
 export default function Profils() {
@@ -53,10 +45,9 @@ export default function Profils() {
     if (!draft.name.trim() || !draft.mail.trim()) return
     if (isCreating) {
       const id = `p${Date.now()}`
-      const color = AVATAR_COLORS[profils.length % AVATAR_COLORS.length]
-      setProfils((list) => [...list, { id, init: initials(draft.name), color, ...draft }])
+      setProfils((list) => [...list, { id, ...draft }])
     } else {
-      setProfils((list) => list.map((p) => (p.id === selectedId ? { ...p, ...draft, init: initials(draft.name) } : p)))
+      setProfils((list) => list.map((p) => (p.id === selectedId ? { ...p, ...draft } : p)))
     }
     close()
   }
@@ -103,8 +94,8 @@ export default function Profils() {
               style={{ gridTemplateColumns: '1.8fr 1.6fr 1.8fr 1fr 1fr' }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-9.5 h-9.5 rounded-[10px] text-white flex items-center justify-center font-bold text-[13px]" style={{ background: p.color }}>
-                  {p.init}
+                <div className="w-9.5 h-9.5 shrink-0 rounded-[10px] bg-navy-light text-navy flex items-center justify-center">
+                  <Icon name="User" size={17} />
                 </div>
                 <span className="text-[13.5px] font-bold">{p.name}</span>
               </div>
@@ -129,23 +120,6 @@ export default function Profils() {
             <div className="mt-2 text-[13px] font-semibold">Aucun profil ne correspond à ces filtres.</div>
           </div>
         )}
-      </Card>
-
-      <Card className="p-5.5">
-        <h3 className="font-heading text-[15px] font-bold mb-3.5">Rôles & permissions (RBAC)</h3>
-        <div className="grid grid-cols-2 gap-4">
-          {ROLES.map((r) => (
-            <div key={r} className="flex gap-3">
-              <div className="w-8 h-8 rounded-[9px] bg-navy-light text-navy flex items-center justify-center shrink-0">
-                <Icon name="ShieldCheck" size={16} />
-              </div>
-              <div>
-                <div className="text-[13px] font-bold">{r}</div>
-                <div className="text-[12px] text-muted mt-0.5">{ROLE_PERMISSIONS[r]}</div>
-              </div>
-            </div>
-          ))}
-        </div>
       </Card>
 
       <Drawer open={!!selectedId} onClose={close}>

@@ -2,14 +2,14 @@ import {
   Buildings, UsersThree, Handshake, ChartPieSlice, Tray, CheckCircle, MapTrifold, Clock, Money,
   ChartLineUp, Warning, FileText, CreditCard, MagnifyingGlass, Bell, SquaresFour, PencilSimpleLine,
   UploadSimple, CreditCard as CreditCardBold, ClipboardText, UsersThree as UsersThreeBold, ShieldCheck,
-  SignOut, X, LockSimple, CaretRight, CalendarCheck, User, FilePdf, CircleNotch, MapPin,
+  SignOut, X, LockSimple, CaretRight, CalendarCheck, User, FilePdf, CircleNotch, MapPin, GearSix,
 } from '@phosphor-icons/react'
 
 const REGISTRY = {
   Buildings, UsersThree, Handshake, ChartPieSlice, Tray, CheckCircle, MapTrifold, Clock, Money,
   ChartLineUp, Warning, FileText, CreditCard, MagnifyingGlass, Bell, SquaresFour, PencilSimpleLine,
   UploadSimple, ClipboardText, ShieldCheck, SignOut, X, LockSimple, CaretRight, CalendarCheck, User,
-  FilePdf, CircleNotch, MapPin,
+  FilePdf, CircleNotch, MapPin, GearSix,
 }
 
 export default function Icon({ name, size = 20, weight = 'bold', color, className }) {

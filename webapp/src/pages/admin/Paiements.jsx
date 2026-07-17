@@ -6,8 +6,9 @@ import Badge from '../../components/ui/Badge.jsx'
 import SearchInput from '../../components/ui/SearchInput.jsx'
 import FilterPills from '../../components/ui/FilterPills.jsx'
 import Drawer from '../../components/ui/Drawer.jsx'
+import DonutChart from '../../components/ui/DonutChart.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
-import { payStats } from '../../data/admin.js'
+import { payStats, TX_STATUS_STYLE } from '../../data/admin.js'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
 
 const STATUS_OPTIONS = ['Toutes', 'Confirmé', 'Échoué', 'En attente', 'Impayé']
@@ -29,6 +30,10 @@ export default function Paiements() {
   const canRelance = selected && ['Échoué', 'En attente', 'Impayé'].includes(selected.status)
   const canRefund = selected && selected.status === 'Confirmé'
 
+  const statusBreakdown = Object.keys(TX_STATUS_STYLE)
+    .map((status) => ({ status, count: transactions.filter((t) => t.status === status).length, color: TX_STATUS_STYLE[status].color }))
+    .filter((s) => s.count > 0)
+
   return (
     <div>
       <div className="mb-5.5">
@@ -37,10 +42,28 @@ export default function Paiements() {
         <p className="mt-1.5 text-muted text-sm">Suivi des paiements, échecs, impayés et relances — rapprochement agrégateur.</p>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mb-5">
+      <div className="grid gap-4 mb-5" style={{ gridTemplateColumns: '1fr 1fr 1fr 1fr 1.1fr' }}>
         {payStats.map((s) => (
           <StatCard key={s.label} label={s.label} value={s.value} sub={s.unit} subColor="#9aa1b4" />
         ))}
+        <Card className="p-4 flex items-center gap-3.5">
+          <DonutChart
+            labels={statusBreakdown.map((s) => s.status)}
+            data={statusBreakdown.map((s) => s.count)}
+            colors={statusBreakdown.map((s) => s.color)}
+            height={72}
+            cutout="62%"
+          />
+          <div className="flex flex-col gap-1 min-w-0">
+            {statusBreakdown.map((s) => (
+              <div key={s.status} className="flex items-center gap-1.5 text-[11px] text-[#4a5266]">
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: s.color }} />
+                <span className="truncate">{s.status}</span>
+                <span className="font-bold text-ink ml-auto">{s.count}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
 
       <div className="flex items-center gap-3 mb-3.5 flex-wrap">

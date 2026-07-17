@@ -6,6 +6,7 @@ import Badge from '../../components/ui/Badge.jsx'
 import SearchInput from '../../components/ui/SearchInput.jsx'
 import FilterPills from '../../components/ui/FilterPills.jsx'
 import Drawer from '../../components/ui/Drawer.jsx'
+import DonutChart from '../../components/ui/DonutChart.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { adminStats, subDocs, subChecks } from '../../data/admin.js'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
@@ -42,6 +43,10 @@ export default function Validation() {
   const reject = () => rejectCtx(selectedNcc)
   const resetDecision = () => resetDecisionCtx(selectedNcc)
 
+  const typeBreakdown = ['Inscription', 'Mise à jour']
+    .map((type, i) => ({ type, count: queue.filter((q) => q.type === type).length, color: i === 0 ? '#1f2a6b' : '#ef7d18' }))
+    .filter((t) => t.count > 0)
+
   return (
     <div>
       <div className="mb-5.5">
@@ -52,10 +57,28 @@ export default function Validation() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mb-5">
+      <div className="grid gap-4 mb-5" style={{ gridTemplateColumns: '1fr 1fr 1fr 1fr 1.1fr' }}>
         {adminStats.map((s) => (
           <StatCard key={s.label} label={s.label} value={s.value} />
         ))}
+        <Card className="p-4 flex items-center gap-3.5">
+          <DonutChart
+            labels={typeBreakdown.map((t) => t.type)}
+            data={typeBreakdown.map((t) => t.count)}
+            colors={typeBreakdown.map((t) => t.color)}
+            height={72}
+            cutout="62%"
+          />
+          <div className="flex flex-col gap-1 min-w-0">
+            {typeBreakdown.map((t) => (
+              <div key={t.type} className="flex items-center gap-1.5 text-[11px] text-[#4a5266]">
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: t.color }} />
+                <span className="truncate">{t.type}</span>
+                <span className="font-bold text-ink ml-auto">{t.count}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
 
       <div className="flex items-center gap-3 mb-3.5 flex-wrap">

@@ -5,6 +5,8 @@ import Icon from '../../components/ui/Icon.jsx'
 import Badge from '../../components/ui/Badge.jsx'
 import ProgressBar from '../../components/ui/ProgressBar.jsx'
 import BarChart from '../../components/ui/BarChart.jsx'
+import DonutChart from '../../components/ui/DonutChart.jsx'
+import RadarChart from '../../components/ui/RadarChart.jsx'
 import Drawer from '../../components/ui/Drawer.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
@@ -24,12 +26,49 @@ export default function Agents() {
     navigate('/admin/rapports')
   }
 
+  const perfBreakdown = ['Excellent', 'Bon', 'À accompagner']
+    .map((label) => {
+      const withLabel = agents.filter((a) => a.perfLabel === label)
+      return { label, count: withLabel.length, color: withLabel[0]?.perfColor }
+    })
+    .filter((p) => p.count > 0)
+
   return (
     <div>
       <div className="mb-5.5">
         <div className="text-xs font-bold text-green tracking-wide uppercase mb-1.5">Administration BSTP-CI</div>
         <h1 className="font-heading text-2xl font-extrabold tracking-tight m-0">Suivi des agents</h1>
         <p className="mt-1.5 text-muted text-sm">Performances, activités et planification des visites par agent.</p>
+      </div>
+
+      <div className="grid gap-4 mb-4" style={{ gridTemplateColumns: '1fr 2fr' }}>
+        <Card className="p-5 flex items-center gap-4">
+          <DonutChart
+            labels={perfBreakdown.map((p) => p.label)}
+            data={perfBreakdown.map((p) => p.count)}
+            colors={perfBreakdown.map((p) => p.color)}
+            height={92}
+            cutout="62%"
+          />
+          <div className="flex flex-col gap-1.5 min-w-0">
+            <div className="text-[11px] font-bold text-faint uppercase tracking-wide mb-0.5">Niveau de performance</div>
+            {perfBreakdown.map((p) => (
+              <div key={p.label} className="flex items-center gap-1.5 text-[12px] text-[#4a5266]">
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.color }} />
+                <span className="truncate">{p.label}</span>
+                <span className="font-bold text-ink ml-auto">{p.count}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card className="p-5.5">
+          <h3 className="font-heading text-[15px] font-bold mb-3.5">Activité globale (6 derniers mois)</h3>
+          <BarChart
+            labels={agentTrends.labels}
+            data={agentTrends.labels.map((_, i) => agents.reduce((sum, a) => sum + a.trend[i], 0))}
+            height={92}
+          />
+        </Card>
       </div>
 
       <Card className="overflow-hidden">
@@ -122,6 +161,16 @@ export default function Agents() {
             <Card className="p-5.5 mb-4">
               <h3 className="font-heading text-[15px] font-bold mb-4">Activité (6 derniers mois)</h3>
               <BarChart labels={agentTrends.labels} data={selected.trend} height={140} />
+            </Card>
+
+            <Card className="p-5.5 mb-4">
+              <h3 className="font-heading text-[15px] font-bold mb-4">Profil de performance</h3>
+              <RadarChart
+                labels={['Volume', 'Réactivité', 'Qualité', 'Couverture zone']}
+                data={[selected.skills.volume, selected.skills.reactivite, selected.skills.qualite, selected.skills.couverture]}
+                color={selected.perfColor}
+                height={200}
+              />
             </Card>
 
             <Card className="p-5.5">

@@ -16,7 +16,15 @@ export default function Rapports() {
 
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('Toutes')
-  const [draft, setDraft] = useState({ constat: '', effectifConstate: '', recommandation: 'Favorable' })
+  const [draft, setDraft] = useState({
+    constat: '',
+    effectifConstate: '',
+    recommandation: 'Favorable',
+    forces: '',
+    besoinsFaiblesses: '',
+    opportunites: '',
+    menaces: '',
+  })
 
   const filtered = visites.filter((v) => {
     const needle = search.trim().toLowerCase()
@@ -29,7 +37,15 @@ export default function Rapports() {
 
   const openItem = (ncc) => {
     openVisit(ncc)
-    setDraft({ constat: '', effectifConstate: '', recommandation: 'Favorable' })
+    setDraft({
+      constat: '',
+      effectifConstate: '',
+      recommandation: 'Favorable',
+      forces: '',
+      besoinsFaiblesses: '',
+      opportunites: '',
+      menaces: '',
+    })
   }
   const close = () => closeVisit()
   const submitReport = () => {
@@ -37,6 +53,10 @@ export default function Rapports() {
       constat: draft.constat.trim() || 'Visite effectuée, aucune anomalie relevée.',
       effectifConstate: draft.effectifConstate || '—',
       recommandation: draft.recommandation,
+      forces: draft.forces.trim() || '—',
+      besoinsFaiblesses: draft.besoinsFaiblesses.trim() || '—',
+      opportunites: draft.opportunites.trim() || '—',
+      menaces: draft.menaces.trim() || '—',
       depotDate: '10/07/2026',
     })
     close()
@@ -107,10 +127,24 @@ export default function Rapports() {
               <>
                 <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-2">Constat terrain</h4>
                 <p className="mb-4.5 text-[13.5px] leading-relaxed">{selected.report.constat}</p>
-                <div className="grid grid-cols-2 gap-4 gap-x-6">
+                <div className="grid grid-cols-2 gap-4 gap-x-6 mb-5">
                   <Field label="Effectif constaté" value={`${selected.report.effectifConstate} salariés`} />
                   <Field label="Recommandation de l'agent" value={selected.report.recommandation} color={selected.report.recoColor} bold />
-                  <Field label="Déposé le" value={selected.report.depotDate} mono />
+                </div>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3 pt-4 border-t border-[#f0f1f5]">
+                  Commentaires de l'enquêteur
+                </h4>
+                <div className="flex flex-col gap-3.5 mb-2">
+                  <CommentBlock label="Avantages entreprise (forces)" value={selected.report.forces} />
+                  <CommentBlock label="Assistances entreprise (besoins & faiblesses)" value={selected.report.besoinsFaiblesses} />
+                  <CommentBlock label="Opportunités" value={selected.report.opportunites} />
+                  <CommentBlock label="Menaces" value={selected.report.menaces} />
+                </div>
+
+                <div className="flex items-center justify-between pt-3.5 mt-1.5 border-t border-[#f0f1f5] text-[12.5px]">
+                  <span className="text-muted">Fait le <strong className="text-ink font-mono">{selected.report.depotDate}</strong></span>
+                  <span className="text-muted">Par <strong className="text-ink">{selected.agent}</strong></span>
                 </div>
               </>
             ) : (
@@ -137,7 +171,7 @@ export default function Rapports() {
                     className="px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-sm"
                   />
                 </label>
-                <div className="mb-4.5">
+                <div className="mb-5">
                   <span className="text-[13px] font-semibold block mb-2">Recommandation</span>
                   <div className="flex gap-2">
                     {RECO_OPTIONS.map((opt) => (
@@ -151,6 +185,53 @@ export default function Rapports() {
                     ))}
                   </div>
                 </div>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-1 pt-4 border-t border-[#f0f1f5]">
+                  Commentaires de l'enquêteur
+                </h4>
+                <p className="mb-3.5 text-[12.5px] text-muted">Analyse qualitative de l'agent à l'issue de la visite terrain.</p>
+
+                <label className="flex flex-col gap-1.5 mb-3.5">
+                  <span className="text-[13px] font-semibold">Avantages entreprise (forces)</span>
+                  <textarea
+                    value={draft.forces}
+                    onChange={(e) => setDraft((d) => ({ ...d, forces: e.target.value }))}
+                    rows={2}
+                    placeholder="Atouts constatés : savoir-faire, équipement, organisation…"
+                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                  />
+                </label>
+                <label className="flex flex-col gap-1.5 mb-3.5">
+                  <span className="text-[13px] font-semibold">Assistances entreprise (besoins & faiblesses)</span>
+                  <textarea
+                    value={draft.besoinsFaiblesses}
+                    onChange={(e) => setDraft((d) => ({ ...d, besoinsFaiblesses: e.target.value }))}
+                    rows={2}
+                    placeholder="Besoins d'accompagnement, faiblesses relevées…"
+                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                  />
+                </label>
+                <label className="flex flex-col gap-1.5 mb-3.5">
+                  <span className="text-[13px] font-semibold">Opportunités</span>
+                  <textarea
+                    value={draft.opportunites}
+                    onChange={(e) => setDraft((d) => ({ ...d, opportunites: e.target.value }))}
+                    rows={2}
+                    placeholder="Marchés, partenariats ou évolutions favorables identifiés…"
+                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                  />
+                </label>
+                <label className="flex flex-col gap-1.5 mb-5">
+                  <span className="text-[13px] font-semibold">Menaces</span>
+                  <textarea
+                    value={draft.menaces}
+                    onChange={(e) => setDraft((d) => ({ ...d, menaces: e.target.value }))}
+                    rows={2}
+                    placeholder="Risques concurrentiels, réglementaires ou sectoriels…"
+                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                  />
+                </label>
+
                 <button onClick={submitReport} className="w-full py-3 border-none bg-navy text-white rounded-[10px] font-bold text-[13px] cursor-pointer shadow-[0_4px_14px_-4px_rgba(31,42,107,.45)]">
                   Déposer le rapport
                 </button>
@@ -170,6 +251,15 @@ function Field({ label, value, color, bold, mono }) {
       <div className={`text-sm mt-1 ${bold ? 'font-bold' : 'font-semibold'} ${mono ? 'font-mono' : ''}`} style={color ? { color } : undefined}>
         {value}
       </div>
+    </div>
+  )
+}
+
+function CommentBlock({ label, value }) {
+  return (
+    <div>
+      <div className="text-[11px] text-faint font-semibold uppercase tracking-wide mb-1">{label}</div>
+      <div className="text-[13px] leading-relaxed">{value}</div>
     </div>
   )
 }

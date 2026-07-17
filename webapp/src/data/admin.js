@@ -2,16 +2,22 @@
 // "Aujourd'hui" fictif de la maquette : 10 juillet 2026 (cohérent avec les échéances affichées ailleurs).
 export const TODAY_DAY = 10
 
+// Les 4 premiers sont affichés en StatCard ; les 2 derniers ("secondaires") sont
+// repris en petit texte dans les en-têtes des cartes graphiques du dashboard admin.
 export const admDashStats = [
   { label: 'En attente de validation', value: 12, sub: 'à traiter', icon: 'Tray', iconBg: '#fdf1e5', iconColor: '#ef7d18' },
   { label: 'Validées ce mois', value: 87, sub: 'dossiers traités', icon: 'CheckCircle', iconBg: '#eaf4ea', iconColor: '#3f9540' },
   { label: 'Visites planifiées', value: 9, sub: 'agents terrain', icon: 'MapTrifold', iconBg: '#eef1fb', iconColor: '#1f2a6b' },
+  { label: 'Encaissé ce mois', value: '38,5 M', sub: 'FCFA', icon: 'Money', iconBg: '#eaf4ea', iconColor: '#3f9540' },
   { label: 'Délai moyen de traitement', value: '3,2 j', sub: 'soumission → décision', icon: 'Clock', iconBg: '#f4f5f8', iconColor: '#1a2236' },
-  { label: 'Encaissé ce mois', value: '4,2 M', sub: 'FCFA', icon: 'Money', iconBg: '#eaf4ea', iconColor: '#3f9540' },
   { label: 'Taux de conversion', value: '62%', sub: 'souscriptions', icon: 'ChartLineUp', iconBg: '#eef1fb', iconColor: '#1f2a6b' },
 ]
 
-export const admValidationsTrend = { labels: ['Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul'], data: [58, 63, 71, 68, 79, 87] }
+export const admValidationsTrend = {
+  labels: ['Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul'],
+  data: [58, 63, 71, 68, 79, 87],
+  rejected: [6, 5, 8, 7, 6, 8],
+}
 
 export const admStatusBreakdown = [
   { label: 'Validées', count: 87, color: '#3f9540' },
@@ -101,7 +107,16 @@ export const subChecks = [
 
 export const visitesBase = [
   { ncc: 'CI-2021-B-3042', entreprise: 'Sahel Logistics SARL', agent: 'K. Traoré', zone: 'Yopougon', date: '05/07/2026', statut: 'Rapport déposé',
-    report: { constat: "Locaux visités le 05/07 : entrepôt et bureaux conformes à la déclaration. Activité de transport et logistique confirmée sur site.", effectifConstate: '58', recommandation: 'Favorable', depotDate: '05/07/2026' } },
+    report: {
+      constat: "Locaux visités le 05/07 : entrepôt et bureaux conformes à la déclaration. Activité de transport et logistique confirmée sur site.",
+      effectifConstate: '58',
+      recommandation: 'Favorable',
+      depotDate: '05/07/2026',
+      forces: 'Flotte de véhicules récente, entrepôt bien organisé, personnel qualifié et fidélisé.',
+      besoinsFaiblesses: "Système de suivi des livraisons encore manuel — gagnerait à être informatisé.",
+      opportunites: "Forte demande logistique liée aux chantiers BTP en cours dans la zone de Yopougon.",
+      menaces: "Concurrence de transporteurs informels pratiquant des tarifs plus bas.",
+    } },
   { ncc: 'CI-2022-C-5511', entreprise: 'AgroPlus CI', agent: 'M. Koné', zone: 'Bouaké', date: '08/07/2026', statut: 'Planifiée', report: null },
   { ncc: 'CI-2020-A-2290', entreprise: 'TechnoServ SA', agent: 'K. Traoré', zone: 'Plateau', date: '09/07/2026', statut: 'Planifiée', report: null },
   { ncc: 'CI-2023-D-6120', entreprise: 'Port Bâtir SARL', agent: 'A. Bamba', zone: 'Marcory', date: '01/07/2026', statut: 'En retard', report: null },
@@ -133,16 +148,16 @@ export function buildVisites(submittedReports) {
 // ---------- Suivi des agents ----------
 
 export const agentsBase = [
-  { name: 'K. Traoré', init: 'KT', zone: 'Abidjan Sud', done: 34, planned: 6, role: 'Agent terrain', email: 'k.traore@bstp.ci', phone: '+225 07 12 34 56 78', mfa: true, trend: [4, 5, 6, 5, 7, 7] },
-  { name: 'M. Koné', init: 'MK', zone: 'Centre', done: 28, planned: 4, role: 'Agent terrain', email: 'm.kone@bstp.ci', phone: '+225 07 23 45 67 89', mfa: true, trend: [3, 4, 5, 5, 5, 6] },
-  { name: 'A. Bamba', init: 'AB', zone: 'Abidjan Nord', done: 22, planned: 5, role: 'Agent terrain', email: 'a.bamba@bstp.ci', phone: '+225 07 34 56 78 90', mfa: true, trend: [2, 3, 4, 4, 4, 5] },
-  { name: 'F. Diallo', init: 'FD', zone: 'San-Pédro', done: 19, planned: 3, role: 'Agent terrain', email: 'f.diallo@bstp.ci', phone: '+225 07 45 67 89 01', mfa: false, trend: [2, 3, 3, 3, 4, 4] },
+  { name: 'K. Traoré', init: 'KT', zone: 'Abidjan Sud', done: 37, planned: 3, role: 'Agent terrain', email: 'k.traore@bstp.ci', phone: '+225 07 12 34 56 78', mfa: true, trend: [4, 5, 6, 6, 7, 8], skills: { volume: 92, reactivite: 88, qualite: 95, couverture: 80 } },
+  { name: 'M. Koné', init: 'MK', zone: 'Centre', done: 28, planned: 4, role: 'Agent terrain', email: 'm.kone@bstp.ci', phone: '+225 07 23 45 67 89', mfa: true, trend: [3, 4, 5, 5, 5, 6], skills: { volume: 78, reactivite: 91, qualite: 85, couverture: 70 } },
+  { name: 'A. Bamba', init: 'AB', zone: 'Abidjan Nord', done: 22, planned: 5, role: 'Agent terrain', email: 'a.bamba@bstp.ci', phone: '+225 07 34 56 78 90', mfa: true, trend: [2, 3, 4, 4, 4, 5], skills: { volume: 62, reactivite: 68, qualite: 74, couverture: 60 } },
+  { name: 'F. Diallo', init: 'FD', zone: 'San-Pédro', done: 15, planned: 6, role: 'Agent terrain', email: 'f.diallo@bstp.ci', phone: '+225 07 45 67 89 01', mfa: false, trend: [3, 3, 2, 3, 2, 2], skills: { volume: 48, reactivite: 55, qualite: 60, couverture: 45 } },
 ].map((a) => ({ ...a, rate: Math.round((a.done / (a.done + a.planned)) * 100) }))
 
 export function perfLabelOf(rate) {
-  if (rate >= 90) return { label: 'Excellent', color: '#2e7031', bg: '#eaf4ea' }
-  if (rate >= 80) return { label: 'Bon', color: '#9a6b00', bg: '#fdf1e5' }
-  return { label: 'À accompagner', color: '#c0392b', bg: '#fbecea' }
+  if (rate >= 90) return { label: 'Excellent', color: '#1f2a6b', bg: '#eef1fb' }
+  if (rate >= 80) return { label: 'Bon', color: '#3f9540', bg: '#eaf4ea' }
+  return { label: 'À accompagner', color: '#ef7d18', bg: '#fdf1e5' }
 }
 
 const toSortable = (d) => {
@@ -182,12 +197,12 @@ export const TX_STATUS_STYLE = {
 }
 
 export const transactionsBase = [
-  { id: 'TX-9842', comp: 'IvoireConstruct SARL', method: 'Orange Money', amount: '150 000', status: 'Confirmé', date: '07/07 · 14:22', plan: 'Premium — renouvellement annuel', ref: 'AGG-77241-OM' },
-  { id: 'TX-9841', comp: 'AgroPlus CI', method: 'Wave', amount: '50 000', status: 'Confirmé', date: '07/07 · 11:08', plan: 'Adhérente — renouvellement annuel', ref: 'AGG-77198-WV' },
-  { id: 'TX-9840', comp: 'Sahel Logistics', method: 'Carte Visa', amount: '400 000', status: 'Échoué', date: '06/07 · 17:45', plan: 'Platinium — souscription initiale', ref: 'AGG-77150-CB' },
-  { id: 'TX-9839', comp: 'TechnoServ SA', method: 'MTN MoMo', amount: '150 000', status: 'En attente', date: '06/07 · 09:30', plan: 'Premium — renouvellement annuel', ref: 'AGG-77132-MTN' },
-  { id: 'TX-9838', comp: 'Port Bâtir SARL', method: 'Moov Money', amount: '50 000', status: 'Confirmé', date: '05/07 · 16:12', plan: 'Adhérente — renouvellement annuel', ref: 'AGG-77098-MV' },
-  { id: 'TX-9837', comp: 'TechnoServ SA', method: '—', amount: '150 000', status: 'Impayé', date: 'échéance dépassée le 30/06', plan: 'Premium — renouvellement annuel', ref: '—' },
+  { id: 'TX-9842', comp: 'IvoireConstruct SARL', method: 'Orange Money', amount: '2 500 000', status: 'Confirmé', date: '07/07 · 14:22', plan: 'Premium — renouvellement annuel', ref: 'AGG-77241-OM' },
+  { id: 'TX-9841', comp: 'AgroPlus CI', method: 'Wave', amount: '1 200 000', status: 'Confirmé', date: '07/07 · 11:08', plan: 'Adhérente — renouvellement annuel', ref: 'AGG-77198-WV' },
+  { id: 'TX-9840', comp: 'Sahel Logistics', method: 'Carte Visa', amount: '5 000 000', status: 'Échoué', date: '06/07 · 17:45', plan: 'Platinium — souscription initiale', ref: 'AGG-77150-CB' },
+  { id: 'TX-9839', comp: 'TechnoServ SA', method: 'MTN MoMo', amount: '2 500 000', status: 'En attente', date: '06/07 · 09:30', plan: 'Premium — renouvellement annuel', ref: 'AGG-77132-MTN' },
+  { id: 'TX-9838', comp: 'Port Bâtir SARL', method: 'Moov Money', amount: '1 200 000', status: 'Confirmé', date: '05/07 · 16:12', plan: 'Adhérente — renouvellement annuel', ref: 'AGG-77098-MV' },
+  { id: 'TX-9837', comp: 'TechnoServ SA', method: '—', amount: '2 500 000', status: 'Impayé', date: 'échéance dépassée le 30/06', plan: 'Premium — renouvellement annuel', ref: '—' },
 ]
 
 export function buildTransactions(txActions) {
@@ -207,7 +222,7 @@ export function buildTransactions(txActions) {
 }
 
 export const payStats = [
-  { label: 'Encaissé ce mois', value: '4,2 M', unit: 'FCFA', color: '#3f9540' },
+  { label: 'Encaissé ce mois', value: '38,5 M', unit: 'FCFA', color: '#3f9540' },
   { label: 'Taux de conversion', value: '62%', unit: 'souscriptions', color: '#1f2a6b' },
   { label: 'Paiements échoués', value: '7', unit: 'à relancer', color: '#ef7d18' },
   { label: 'Impayés / échéances', value: '3', unit: 'relances envoyées', color: '#c0392b' },
@@ -216,9 +231,9 @@ export const payStats = [
 // ---------- Gestion des profils ----------
 
 export const profils = [
-  { name: 'K. Traoré', role: 'Agent terrain', init: 'KT', color: '#1f2a6b', mail: 'k.traore@bstp.ci', mfa: true, active: true },
-  { name: 'M. Koné', role: 'Agent terrain', init: 'MK', color: '#3f9540', mail: 'm.kone@bstp.ci', mfa: true, active: true },
-  { name: 'S. Ouattara', role: 'Administrateur fonctionnel', init: 'SO', color: '#ef7d18', mail: 's.ouattara@bstp.ci', mfa: true, active: true },
-  { name: 'D. Yao', role: 'Direction Générale', init: 'DY', color: '#8e44ad', mail: 'd.yao@bstp.ci', mfa: true, active: true },
-  { name: 'R. Coulibaly', role: 'Administrateur technique', init: 'RC', color: '#16a085', mail: 'r.coulibaly@bstp.ci', mfa: true, active: false },
+  { name: 'K. Traoré', role: 'Agent terrain', mail: 'k.traore@bstp.ci', mfa: true, active: true },
+  { name: 'M. Koné', role: 'Agent terrain', mail: 'm.kone@bstp.ci', mfa: true, active: true },
+  { name: 'S. Ouattara', role: 'Administrateur fonctionnel', mail: 's.ouattara@bstp.ci', mfa: true, active: true },
+  { name: 'D. Yao', role: 'Direction Générale', mail: 'd.yao@bstp.ci', mfa: true, active: true },
+  { name: 'R. Coulibaly', role: 'Administrateur technique', mail: 'r.coulibaly@bstp.ci', mfa: true, active: false },
 ]

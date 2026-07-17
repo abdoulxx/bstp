@@ -8,6 +8,8 @@ export function AdminDataProvider({ children }) {
   const [submittedReports, setSubmittedReports] = useState({}) // ncc -> report
   const [txActions, setTxActions] = useState({}) // id -> { relanceSentAt, refundedAt }
   const [selectedVisitNcc, setSelectedVisitNcc] = useState(null) // shared so "Suivi des agents" can deep-link into a visit
+  const [adminProfile, setAdminProfile] = useState({ name: 'K. Traoré', role: 'Agent validation · BSTP-CI', email: 'k.traore@bstp.ci' })
+  const [currentPassword, setCurrentPassword] = useState('bstp2026')
 
   const queue = useMemo(() => buildQueue(), [])
   const visites = useMemo(() => buildVisites(submittedReports), [submittedReports])
@@ -23,12 +25,20 @@ export function AdminDataProvider({ children }) {
   const sendRelance = (id) => setTxActions((a) => ({ ...a, [id]: { ...(a[id] || {}), relanceSentAt: '10/07/2026' } }))
   const refundTx = (id) => setTxActions((a) => ({ ...a, [id]: { ...(a[id] || {}), refundedAt: '10/07/2026' } }))
 
+  const updateAdminProfile = (fields) => setAdminProfile((p) => ({ ...p, ...fields }))
+  const changePassword = (current, next) => {
+    if (current !== currentPassword) return { ok: false, error: 'Mot de passe actuel incorrect.' }
+    setCurrentPassword(next)
+    return { ok: true }
+  }
+
   const value = {
     queue, decisions, approve, reject, resetDecision,
     visites, submitReport,
     selectedVisitNcc, openVisit: setSelectedVisitNcc, closeVisit: () => setSelectedVisitNcc(null),
     agents,
     transactions, sendRelance, refundTx,
+    adminProfile, updateAdminProfile, changePassword,
   }
 
   return <AdminDataContext.Provider value={value}>{children}</AdminDataContext.Provider>

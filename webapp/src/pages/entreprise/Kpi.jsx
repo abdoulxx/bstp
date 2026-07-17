@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import Card from '../../components/ui/Card.jsx'
 import StatCard from '../../components/ui/StatCard.jsx'
-import ProgressBar from '../../components/ui/ProgressBar.jsx'
+import HorizontalBarChart from '../../components/ui/HorizontalBarChart.jsx'
+import AreaChart from '../../components/ui/AreaChart.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
-import { kpiCards, sectorBars } from '../../data/entreprise.js'
+import { kpiCards, sectorBars, employmentTrend } from '../../data/entreprise.js'
 
 export default function Kpi() {
   const navigate = useNavigate()
@@ -36,27 +37,28 @@ export default function Kpi() {
         ))}
       </Stagger>
 
-      <Card className="p-6">
-        <div className="flex items-center justify-between mb-5">
+      <Card className="p-6 mb-4">
+        <div className="flex items-center justify-between mb-2">
           <h3 className="font-heading text-[15px] font-bold m-0">Répartition des entreprises par métier (indice de concurrence)</h3>
-          <span className="text-xs text-faint">Moyenne secteur : <strong className="text-ink">60%</strong></span>
+          <span className="text-xs text-faint">
+            Moyenne secteur : <strong className="text-ink">60%</strong> ·{' '}
+            <span className="inline-flex items-center gap-1 text-orange font-bold">
+              <span className="w-2 h-2 rounded-full bg-orange inline-block" /> Vous
+            </span>
+          </span>
         </div>
-        <Stagger className="flex flex-col gap-4">
-          {sectorBars.map((b) => (
-            <StaggerItem key={b.label} className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5" style={{ width: 150, flex: '0 0 150px' }}>
-                <span className={`text-[13px] ${b.mine ? 'font-extrabold text-orange' : 'font-semibold'}`}>{b.label}</span>
-                {b.mine && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold text-white bg-orange">VOUS</span>
-                )}
-              </div>
-              <div className="flex-1">
-                <ProgressBar pct={b.pct} height={10} color={b.mine ? 'linear-gradient(90deg,#ef7d18,#f6a35a)' : 'linear-gradient(90deg,#1f2a6b,#3a4bb0)'} />
-              </div>
-              <span className={`w-11 text-right text-[13px] font-bold tabular-nums ${b.mine ? 'text-orange' : ''}`}>{b.pct}%</span>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <HorizontalBarChart
+          labels={sectorBars.map((b) => b.label)}
+          data={sectorBars.map((b) => b.pct)}
+          colors={sectorBars.map((b) => (b.mine ? '#ef7d18' : '#1f2a6b'))}
+          emphasisIndex={sectorBars.findIndex((b) => b.mine)}
+          height={240}
+        />
+      </Card>
+
+      <Card className="p-6">
+        <h3 className="font-heading text-[15px] font-bold mb-4">Évolution des emplois recensés — secteur BTP (12 mois)</h3>
+        <AreaChart labels={employmentTrend.labels} data={employmentTrend.data} color="#3f9540" height={200} />
       </Card>
     </div>
   )

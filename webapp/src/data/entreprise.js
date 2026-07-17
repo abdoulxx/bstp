@@ -61,11 +61,16 @@ export const sectorBars = [
   { label: 'Plomberie', pct: 39 },
 ]
 
+export const employmentTrend = {
+  labels: ['Aoû', 'Sep', 'Oct', 'Nov', 'Déc', 'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul'],
+  data: [34200, 34650, 35100, 35400, 35900, 36300, 36700, 37100, 37500, 37900, 38150, 38400],
+}
+
 export const plans = [
   { id: 'enregistree', name: 'Enregistrée', price: 'Gratuit', period: '', feats: ['Fiche entreprise', "Visible dans l'annuaire", 'Dépôt de pièces'], current: false, accent: '#9aa1b4' },
-  { id: 'adherente', name: 'Adhérente', price: '50 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées'], current: false, accent: '#3f9540' },
-  { id: 'premium', name: 'Premium', price: '150 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic'], current: true, accent: '#1f2a6b' },
-  { id: 'platinium', name: 'Platinium', price: '400 000', period: 'FCFA / an', feats: ['Tout Premium', 'Mise en avant recherche', 'Export de données', 'Accompagnement dédié'], current: false, accent: '#ef7d18' },
+  { id: 'adherente', name: 'Adhérente', price: '1 200 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées'], current: false, accent: '#3f9540' },
+  { id: 'premium', name: 'Premium', price: '2 500 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic'], current: true, accent: '#1f2a6b' },
+  { id: 'platinium', name: 'Platinium', price: '5 000 000', period: 'FCFA / an', feats: ['Tout Premium', 'Mise en avant recherche', 'Export de données', 'Accompagnement dédié'], current: false, accent: '#ef7d18' },
 ]
 
 export const payMethods = [
@@ -80,5 +85,5 @@ export const alerts = [
   { icon: 'CheckCircle', color: '#3f9540', bg: '#eaf4ea', title: 'Votre fiche a été validée', body: 'La BSTP-CI a validé votre fiche après la visite terrain du 02/07.', time: 'Il y a 2 h', unread: true },
   { icon: 'FileText', color: '#1f2a6b', bg: '#eef1fb', title: 'Nouveau rapport disponible', body: 'Le rapport de diagnostic technique est consultable dans « Ma fiche ».', time: 'Il y a 5 h', unread: true },
   { icon: 'Warning', color: '#ef7d18', bg: '#fdf1e5', title: 'Abonnement — échéance dans 30 jours', body: 'Renouvelez votre offre Premium avant le 12/03/2027.', time: 'Hier', unread: true },
-  { icon: 'CreditCard', color: '#6a7288', bg: '#f4f5f8', title: 'Paiement confirmé', body: 'Reçu #TX-9841 — Orange Money — 150 000 FCFA.', time: '12 juin', unread: false },
+  { icon: 'CreditCard', color: '#6a7288', bg: '#f4f5f8', title: 'Paiement confirmé', body: 'Reçu #TX-9841 — Orange Money — 2 500 000 FCFA.', time: '12 juin', unread: false },
 ]

@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import Card from '../../components/ui/Card.jsx'
 import StatCard from '../../components/ui/StatCard.jsx'
 import BarChart from '../../components/ui/BarChart.jsx'
-import ProgressBar from '../../components/ui/ProgressBar.jsx'
+import DonutChart from '../../components/ui/DonutChart.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { admDashStats, admValidationsTrend, admStatusBreakdown, admActivity } from '../../data/admin.js'
@@ -17,6 +17,7 @@ const QUICK_LINKS = [
 
 export default function Dashboard() {
   const navigate = useNavigate()
+  const [primaryStats, delaiStat, conversionStat] = [admDashStats.slice(0, 4), admDashStats[4], admDashStats[5]]
   return (
     <div>
       <div className="mb-5.5">
@@ -27,8 +28,8 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <Stagger className="grid grid-cols-3 gap-4 mb-4">
-        {admDashStats.map((s) => (
+      <Stagger className="grid grid-cols-4 gap-4 mb-4">
+        {primaryStats.map((s) => (
           <StaggerItem key={s.label}>
             <StatCard icon={s.icon} iconBg={s.iconBg} iconColor={s.iconColor} label={s.label} value={s.value} sub={s.sub} />
           </StaggerItem>
@@ -37,17 +38,30 @@ export default function Dashboard() {
 
       <div className="grid gap-4 mb-4" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
         <Card className="p-5.5">
-          <h3 className="font-heading text-[15px] font-bold mb-4">Évolution des validations</h3>
-          <BarChart labels={admValidationsTrend.labels} data={admValidationsTrend.data} />
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-heading text-[15px] font-bold m-0">Évolution des validations</h3>
+            <span className="text-xs text-faint">{delaiStat.label} : <strong className="text-ink">{delaiStat.value}</strong></span>
+          </div>
+          <BarChart
+            labels={admValidationsTrend.labels}
+            data={admValidationsTrend.data}
+            secondData={admValidationsTrend.rejected}
+            secondLabel="Rejetées"
+          />
         </Card>
         <Card className="p-5.5">
-          <h3 className="font-heading text-[15px] font-bold mb-4">Répartition des statuts</h3>
-          <div className="flex h-3.5 rounded-full overflow-hidden">
-            {admStatusBreakdown.map((b) => (
-              <div key={b.label} style={{ width: `${b.pct}%` }}>
-                <ProgressBar pct={100} height={14} color={b.color} />
-              </div>
-            ))}
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-heading text-[15px] font-bold m-0">Répartition des statuts</h3>
+            <span className="text-xs text-faint">{conversionStat.label} : <strong className="text-ink">{conversionStat.value}</strong></span>
+          </div>
+          <div className="flex justify-center">
+            <DonutChart
+              labels={admStatusBreakdown.map((b) => b.label)}
+              data={admStatusBreakdown.map((b) => b.count)}
+              colors={admStatusBreakdown.map((b) => b.color)}
+              centerValue={admStatusBreakdown.reduce((sum, b) => sum + b.count, 0)}
+              centerLabel="dossiers"
+            />
           </div>
           <div className="flex flex-col gap-2.5 mt-4.5">
             {admStatusBreakdown.map((b) => (

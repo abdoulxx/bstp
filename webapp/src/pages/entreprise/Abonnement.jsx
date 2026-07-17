@@ -2,14 +2,16 @@ import { useState } from 'react'
 import Card from '../../components/ui/Card.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
-import { plans, payMethods } from '../../data/entreprise.js'
+import { payMethods } from '../../data/entreprise.js'
+import { usePricing } from '../../context/PricingContext.jsx'
 
 export default function Abonnement() {
+  const { plans } = usePricing()
   const [step, setStep] = useState('choose') // choose | pay | success
   const [plan, setPlan] = useState(null)
   const [method, setMethod] = useState('om')
 
-  const selected = plan || { name: 'Premium', price: '150 000', period: 'FCFA / an' }
+  const selected = plan || { name: 'Premium', price: '2 500 000', period: 'FCFA / an' }
 
   return (
     <div>

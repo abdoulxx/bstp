@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import Card from '../../components/ui/Card.jsx'
 import StatCard from '../../components/ui/StatCard.jsx'
 import Sparkline from '../../components/ui/Sparkline.jsx'
-import ProgressBar from '../../components/ui/ProgressBar.jsx'
+import GaugeDonut from '../../components/ui/GaugeDonut.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { company, dashStats, activity } from '../../data/entreprise.js'
@@ -80,12 +80,14 @@ export default function Dashboard() {
       <div className="grid gap-4 items-start" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
         {/* Complétude + timeline */}
         <Card className="p-5.5">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <h3 className="font-heading text-base font-bold m-0">Complétude de ma fiche entreprise</h3>
-            <span className="font-heading text-[15px] font-extrabold text-green">86%</span>
-          </div>
-          <div className="mb-5">
-            <ProgressBar pct={86} color="linear-gradient(90deg,#3f9540,#5cb85c)" />
+          <div className="flex items-center gap-5 mb-5">
+            <GaugeDonut pct={86} color="#3f9540" size={104} label="complet" />
+            <div>
+              <h3 className="font-heading text-base font-bold m-0 mb-1.5">Complétude de ma fiche entreprise</h3>
+              <p className="text-[12.5px] text-muted m-0">
+                Il vous reste quelques éléments à compléter pour atteindre 100% — consultez votre fiche pour les détails.
+              </p>
+            </div>
           </div>
           <Stagger className="flex flex-col gap-0.5">
             {activity.map((a) => (
