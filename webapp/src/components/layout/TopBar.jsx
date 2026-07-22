@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import Icon from '../ui/Icon.jsx'
 
-export default function TopBar({ space, onBell }) {
+export default function TopBar({ space }) {
   const navigate = useNavigate()
   return (
     <header className="h-16 shrink-0 bg-white border-b border-border shadow-[0_1px_3px_rgba(16,24,64,.05)] flex items-center gap-5 px-6 z-20">
@@ -33,14 +32,6 @@ export default function TopBar({ space, onBell }) {
           Administration BSTP
         </button>
       </div>
-
-      <button
-        onClick={onBell}
-        className="relative w-10 h-10 rounded-[10px] border border-border bg-white flex items-center justify-center cursor-pointer hover:bg-panel"
-      >
-        <Icon name="Bell" size={19} color="#4a5266" />
-        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-orange border-[1.5px] border-white animate-pulse" />
-      </button>
     </header>
   )
 }

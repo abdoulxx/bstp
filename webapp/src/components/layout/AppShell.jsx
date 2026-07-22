@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import TopBar from './TopBar.jsx'
 import Sidebar from './Sidebar.jsx'
@@ -7,7 +7,6 @@ import { entNav, admNav } from '../../lib/nav.js'
 
 export default function AppShell({ space, userName, userRole, onLogout }) {
   const location = useLocation()
-  const navigate = useNavigate()
   const items = space === 'entreprise' ? entNav : admNav
 
   const footer = (
@@ -28,10 +27,7 @@ export default function AppShell({ space, userName, userRole, onLogout }) {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      <TopBar
-        space={space}
-        onBell={() => navigate(space === 'entreprise' ? '/entreprise/alertes' : '/admin/validation')}
-      />
+      <TopBar space={space} />
       <div className="flex-1 flex overflow-hidden">
         <Sidebar groupLabel={space === 'entreprise' ? 'Espace Entreprise' : 'Administration BSTP-CI'} items={items} footer={footer} />
         <main className="flex-1 overflow-y-auto bg-bg">

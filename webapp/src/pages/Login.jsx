@@ -24,14 +24,18 @@ export default function Login({ onLogin }) {
     <div className="flex h-screen overflow-hidden">
       {/* Brand panel */}
       <motion.div
-        className="login-hero w-[46%] min-w-[420px] text-white flex flex-col justify-between p-13"
-        style={{ background: 'linear-gradient(150deg,#1f2a6b,#10173f)' }}
+        className="login-hero relative w-[46%] min-w-[420px] text-white flex flex-col justify-between p-13 overflow-hidden"
+        style={{
+          backgroundImage: "linear-gradient(150deg,rgba(31,42,107,.72),rgba(16,23,63,.78)), url('/hand-handshake.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
       >
         <div className="relative z-10 flex items-center gap-3">
-          <img src="/bstp-logo.png" alt="BSTP-CI" className="h-[74px] w-auto block bg-white rounded-[11px] p-2.5" />
+          <img src="/bstp-logo.png" alt="BSTP-CI" className="h-12 w-auto block" />
           <div className="flex flex-col leading-tight">
             <span className="font-extrabold text-[21px] tracking-tight">DATA HUB</span>
             <span className="text-[11.5px] text-[#c3c8e6] font-semibold tracking-wide uppercase">Observatoire BSTP-CI</span>
@@ -40,11 +44,11 @@ export default function Login({ onLogin }) {
 
         <div className="relative z-10">
           <h1 className="font-heading text-[32px] font-extrabold tracking-tight leading-[1.25] mb-3.5">
-            La base nationale de données sur les entreprises ivoiriennes
+            Le guichet unique de la sous-traitance en Côte d'Ivoire
           </h1>
           <p className="text-[14.5px] text-[#c3c8e6] leading-relaxed max-w-[420px] mb-7">
-            Recensement, validation terrain et pilotage de la sous-traitance — un espace sécurisé pour les
-            entreprises et les équipes BSTP-CI.
+            Pour un répertoire d'entreprises labellisées, fiable et à jour : recensement, validation terrain
+            et pilotage de la sous-traitance pour tous les acteurs du BTP en Côte d'Ivoire.
           </p>
           <Stagger className="flex gap-3.5">
             {LOGIN_STATS.map((s) => (
@@ -144,11 +148,6 @@ export default function Login({ onLogin }) {
                 </button>
               </>
             )}
-
-            <div className="mt-6.5 flex items-center gap-2 px-3.5 py-3 bg-navy-light rounded-[10px] text-xs text-navy">
-              <Icon name="LockSimple" size={15} />
-              <span>Vos identifiants sont protégés — authentification renforcée pour les comptes d'administration.</span>
-            </div>
           </form>
         </div>
       </motion.div>

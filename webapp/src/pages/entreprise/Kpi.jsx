@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import Card from '../../components/ui/Card.jsx'
 import StatCard from '../../components/ui/StatCard.jsx'
+import Sparkline from '../../components/ui/Sparkline.jsx'
 import HorizontalBarChart from '../../components/ui/HorizontalBarChart.jsx'
 import AreaChart from '../../components/ui/AreaChart.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
@@ -32,6 +33,7 @@ export default function Kpi() {
               sub={k.sub}
               locked={k.locked}
               onUnlock={goAbonnement}
+              chart={k.trend && <Sparkline data={k.trend} color={k.iconColor} />}
             />
           </StaggerItem>
         ))}

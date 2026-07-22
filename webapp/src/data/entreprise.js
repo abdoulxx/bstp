@@ -33,6 +33,72 @@ export const pieces = [
   { name: "Fiche d'adhésion signée", file: '—', size: '—', status: 'À déposer', state: 'missing' },
 ]
 
+// Données de la fiche de recensement (formulaire N° D 03) telle que soumise à
+// l'inscription — sections numérotées comme dans l'écran Auto-enregistrement.
+export const ficheRecensement = {
+  secteur: {
+    principales: 'Travaux de gros œuvre, construction de bâtiments résidentiels et tertiaires (R+4 à R+12).',
+    secondaires: 'Travaux de VRD (voirie et réseaux divers) et terrassement pour le compte de tiers.',
+    autres: "Location de matériel de chantier (bétonnières, étais) à d'autres entreprises du secteur.",
+  },
+  identification: {
+    denomination: 'IvoireConstruct',
+    capitalSocial: '25 000 000 FCFA',
+    langue: 'Français',
+    type: 'Nationale',
+    dateCreation: '14/03/2019',
+    adressePostale: '01 BP 4521 Abidjan 01',
+    localisation: 'Marcory Zone 4, Rue du Chantier, Abidjan',
+    tel: '+225 27 21 35 40 12',
+    fax: '—',
+    email: 'contact@ivoireconstruct.ci',
+    siteWeb: 'www.ivoireconstruct.ci',
+    ca2023: '890 000 000 FCFA',
+    ca2024: '1 150 000 000 FCFA',
+    ca2025: '1 340 000 000 FCFA',
+    capitalInvesti: '180 000 000 FCFA (2025)',
+    dirigeant: { nom: 'Konan Yao Bertin', fonction: 'Directeur général', cell: '+225 07 08 12 34 56', email: 'dg@ivoireconstruct.ci' },
+    interlocuteur: { nom: 'Aya Fatou Diomandé', fonction: 'Responsable administrative', cell: '+225 07 09 45 67 89', email: 'a.diomande@ivoireconstruct.ci' },
+  },
+  usines: [
+    { nom: 'Base-vie & dépôt Marcory', tel: '+225 27 21 35 40 13', surfaceTotale: '3 200 m²', surfaceUtilisee: '2 400 m²', puissance: '63 kVA', situation: 'Marcory Zone 4, Abidjan' },
+  ],
+  travauxSpecialises: 'Fondations spéciales (pieux forés), structures en béton armé de grande hauteur, étanchéité toiture-terrasse.',
+  travauxSousTraitance: 'Électricité courants forts/faibles et plomberie confiées à des sous-traitants agréés locaux ; charpente métallique confiée à un partenaire spécialisé.',
+  matieresPremieres: 'Ciment CPJ 45, granulats, aciers HA, adjuvants — approvisionnement local (LafargeHolcim CI, SOTRA-MI).',
+  produits: {
+    items: [
+      { nom: 'Immeubles R+4 à R+12 clé en main', qte: '6 programmes livrés', capacite: '~3 500 m² bâtis/an', export: '0%' },
+    ],
+    certificat: 'ISO 9001:2015',
+    certificatDelivrePar: 'Bureau Veritas Certification',
+    certificatApplique: 'Procédés — gestion de la qualité sur chantier',
+    certificatDebut: '01/06/2023',
+    certificatEcheance: '01/06/2026',
+    brevets: '—',
+    labelQualite: 'Label BTP Excellence CI (2024)',
+  },
+  references: [
+    { donneur: "SODECI, Côte d'Ivoire, Abidjan", nature: 'Génie civil — station de pompage', montant: '210 000 000 FCFA', annee: '2023' },
+    { donneur: "Groupe scolaire Les Palmiers, Côte d'Ivoire, Bingerville", nature: 'Construction bâtiment R+2', montant: '340 000 000 FCFA', annee: '2024' },
+    { donneur: "Golden Bay Promotion, Côte d'Ivoire, Abidjan", nature: 'Immeuble résidentiel R+8', montant: '520 000 000 FCFA', annee: '2025' },
+  ],
+  personnel: {
+    years: ['2024', '2025', '2026'],
+    rows: [
+      { label: 'Cadres', values: { 2024: 5, 2025: 6, 2026: 7 } },
+      { label: 'Agents de maîtrise', values: { 2024: 9, 2025: 10, 2026: 11 } },
+      { label: 'Ouvriers spécialisés', values: { 2024: 24, 2025: 27, 2026: 28 } },
+      { label: 'Autres', values: { 2024: 2, 2025: 2, 2026: 2 } },
+    ],
+  },
+  materiels: [
+    { type: 'Grue à tour Potain MDT 178', caracteristiques: 'Portée 50 m, charge 8t', origine: 'France', annee: '2021', nombre: 1, etat: 'Bon' },
+    { type: 'Bétonnière portée 350 L', caracteristiques: '—', origine: 'Chine', annee: '2022', nombre: 4, etat: 'Bon' },
+    { type: 'Camion-benne 10 m³', caracteristiques: 'Diesel', origine: 'Japon', annee: '2020', nombre: 2, etat: 'Moyen' },
+  ],
+}
+
 export const ficheReports = [
   { title: 'Rapport de visite terrain', date: '02/07/2026', agent: 'K. Traoré', size: '2,4 Mo', tag: 'Nouveau', tagColor: '#ef7d18' },
   { title: 'Diagnostic technique', date: '02/07/2026', agent: 'BSTP-CI', size: '1,9 Mo', tag: 'Validé', tagColor: '#3f9540' },
@@ -42,12 +108,12 @@ export const ficheReports = [
 export const corrections = [
   { field: 'Effectif salarié', from: '42', to: '48', status: 'En attente', color: '#ef7d18', bg: '#fdf1e5', date: '28/06/2026' },
   { field: 'Adresse du siège', from: 'Cocody', to: 'Marcory Zone 4', status: 'Validée', color: '#3f9540', bg: '#eaf4ea', date: '10/06/2026' },
-  { field: 'Secteur secondaire', from: '—', to: 'Génie civil', status: 'Rejetée — pièce manquante', color: '#c0392b', bg: '#fbecea', date: '02/06/2026' },
+  { field: 'Secteur secondaire', from: 'Second œuvre', to: 'Génie civil', status: 'Rejetée — pièce manquante', color: '#c0392b', bg: '#fbecea', date: '02/06/2026' },
 ]
 
 export const kpiCards = [
-  { label: 'Entreprises du secteur BTP', value: 2847, sub: 'Abidjan : 1 612', locked: false, icon: 'Buildings', iconBg: '#eef1fb', iconColor: '#1f2a6b' },
-  { label: 'Emplois recensés (secteur)', value: 38400, sub: '+6,2% sur 12 mois', locked: false, icon: 'UsersThree', iconBg: '#eaf4ea', iconColor: '#3f9540' },
+  { label: 'Entreprises du secteur BTP', value: 2847, sub: 'Abidjan : 1 612', locked: false, icon: 'Buildings', iconBg: '#eef1fb', iconColor: '#1f2a6b', trend: [2690, 2715, 2748, 2762, 2790, 2812, 2830, 2847] },
+  { label: 'Emplois recensés (secteur)', value: 38400, sub: '+6,2% sur 12 mois', locked: false, icon: 'UsersThree', iconBg: '#eaf4ea', iconColor: '#3f9540', trend: [36700, 37100, 37500, 37900, 38150, 38260, 38320, 38400] },
   { label: 'Contrats de sous-traitance', value: 1156, sub: 'Volume estimé 42 Mds FCFA', locked: true, icon: 'Handshake', iconBg: '#fdf1e5', iconColor: '#ef7d18' },
   { label: 'Part de marché estimée', value: '••••', sub: 'Réservé niveau Platinium', locked: true, icon: 'ChartPieSlice', iconBg: '#fdf1e5', iconColor: '#ef7d18' },
 ]
