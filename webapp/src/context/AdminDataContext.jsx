@@ -8,7 +8,7 @@ export function AdminDataProvider({ children }) {
   const [submittedReports, setSubmittedReports] = useState({}) // ncc -> report
   const [txActions, setTxActions] = useState({}) // id -> { relanceSentAt, refundedAt }
   const [selectedVisitNcc, setSelectedVisitNcc] = useState(null) // shared so "Suivi des agents" can deep-link into a visit
-  const [adminProfile, setAdminProfile] = useState({ name: 'K. Traoré', role: 'Agent terrain', email: 'k.traore@bstp.ci' })
+  const [adminProfile, setAdminProfile] = useState({ name: 'K. Traoré', role: 'Administrateur fonctionnel', email: 'k.traore@bstp.ci' })
   const [currentPassword, setCurrentPassword] = useState('bstp2026')
   const [auditLog, setAuditLog] = useState(auditLogSeed)
 
