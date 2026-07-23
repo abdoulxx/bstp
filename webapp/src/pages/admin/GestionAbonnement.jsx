@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import Card from '../../components/ui/Card.jsx'
 import { usePricing } from '../../context/PricingContext.jsx'
+import { useAdminData } from '../../context/AdminDataContext.jsx'
 
 export default function GestionAbonnement() {
   const { plans, updatePlanPrice } = usePricing()
+  const { logAction } = useAdminData()
 
   const [priceDrafts, setPriceDrafts] = useState(() => Object.fromEntries(plans.map((p) => [p.id, p.price])))
   const [savedPlanId, setSavedPlanId] = useState(null)
 
   const savePrice = (id) => {
+    const plan = plans.find((p) => p.id === id)
     updatePlanPrice(id, priceDrafts[id])
+    logAction('Tarification', 'Tarif modifié', plan?.name ?? id, `${plan?.price} → ${priceDrafts[id]} FCFA`)
     setSavedPlanId(id)
   }
 

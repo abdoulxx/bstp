@@ -20,7 +20,8 @@ const ACTION_FILTERS = [
 const TYPE_OPTIONS = ['Tous', 'Inscription', 'Mise à jour']
 
 export default function Validation() {
-  const { queue, decisions, approve: approveCtx, reject: rejectCtx, resetDecision: resetDecisionCtx } = useAdminData()
+  const { queue, decisions, approve: approveCtx, reject: rejectCtx, resetDecision: resetDecisionCtx, adminProfile } = useAdminData()
+  const isAgent = adminProfile.role === 'Agent terrain'
   const [search, setSearch] = useState('')
   const [actionFilter, setActionFilter] = useState('all')
   const [typeFilter, setTypeFilter] = useState('Tous')
@@ -222,19 +223,27 @@ export default function Validation() {
 
             <Card className="p-5.5">
               <h3 className="font-heading text-[15px] font-bold mb-1.5">Décision (validation manuelle)</h3>
-              <p className="mb-4 text-[12.5px] text-muted">Approbation ou rejet motivé — l'entreprise est notifiée automatiquement.</p>
-              {!decision ? (
-                <>
-                  <textarea rows={3} placeholder="Commentaire / motif (obligatoire en cas de rejet)" className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y mb-3" />
-                  <div className="flex gap-2.5">
-                    <button onClick={reject} className="flex-1 py-3 border border-red bg-white text-red rounded-[10px] font-bold text-[13px] cursor-pointer">Rejeter</button>
-                    <button onClick={approve} className="flex-1 py-3 border-none bg-green text-white rounded-[10px] font-bold text-[13px] cursor-pointer">Approuver</button>
-                  </div>
-                </>
+              {isAgent ? (
+                <p className="m-0 text-[12.5px] text-muted">
+                  Réservé aux administrateurs — un agent terrain peut consulter le dossier mais ne peut pas approuver ni rejeter une soumission.
+                </p>
               ) : (
-                <button onClick={resetDecision} className="w-full py-2.5 border border-[#d6dae6] bg-white rounded-[10px] font-semibold text-[13px] cursor-pointer">
-                  Annuler la décision
-                </button>
+                <>
+                  <p className="mb-4 text-[12.5px] text-muted">Approbation ou rejet motivé — l'entreprise est notifiée automatiquement.</p>
+                  {!decision ? (
+                    <>
+                      <textarea rows={3} placeholder="Commentaire / motif (obligatoire en cas de rejet)" className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y mb-3" />
+                      <div className="flex gap-2.5">
+                        <button onClick={reject} className="flex-1 py-3 border border-red bg-white text-red rounded-[10px] font-bold text-[13px] cursor-pointer">Rejeter</button>
+                        <button onClick={approve} className="flex-1 py-3 border-none bg-green text-white rounded-[10px] font-bold text-[13px] cursor-pointer">Approuver</button>
+                      </div>
+                    </>
+                  ) : (
+                    <button onClick={resetDecision} className="w-full py-2.5 border border-[#d6dae6] bg-white rounded-[10px] font-semibold text-[13px] cursor-pointer">
+                      Annuler la décision
+                    </button>
+                  )}
+                </>
               )}
             </Card>
           </>

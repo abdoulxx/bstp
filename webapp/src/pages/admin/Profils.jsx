@@ -6,15 +6,16 @@ import SearchInput from '../../components/ui/SearchInput.jsx'
 import FilterPills from '../../components/ui/FilterPills.jsx'
 import Drawer from '../../components/ui/Drawer.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
-import { profils as seedProfils } from '../../data/admin.js'
+import { profils as seedProfils, ROLES } from '../../data/admin.js'
+import { useAdminData } from '../../context/AdminDataContext.jsx'
 
-const ROLES = ['Agent terrain', 'Administrateur fonctionnel', 'Administrateur technique', 'Direction Générale']
 const STATUS_OPTIONS = ['Tous', 'Actif', 'Suspendu']
 const ROLE_OPTIONS = ['Tous', ...ROLES]
 
 const emptyDraft = { name: '', role: ROLES[0], mail: '', mfa: true, active: true }
 
 export default function Profils() {
+  const { logAction } = useAdminData()
   const [profils, setProfils] = useState(
     seedProfils.map((p, i) => ({ ...p, id: `p${i}` }))
   )
@@ -46,15 +47,29 @@ export default function Profils() {
     if (isCreating) {
       const id = `p${Date.now()}`
       setProfils((list) => [...list, { id, ...draft }])
+      logAction('Profils', 'Profil créé', draft.name, `Rôle : ${draft.role}`)
     } else {
       setProfils((list) => list.map((p) => (p.id === selectedId ? { ...p, ...draft } : p)))
+      logAction('Profils', 'Profil modifié', draft.name, `Rôle : ${draft.role}`)
     }
     close()
   }
 
-  const toggleActive = (id) => setProfils((list) => list.map((p) => (p.id === id ? { ...p, active: !p.active } : p)))
-  const sendReset = (id) => setResetSentAt((r) => ({ ...r, [id]: '10/07/2026 · 14:32' }))
-  const deleteProfile = (id) => { setProfils((list) => list.filter((p) => p.id !== id)); close() }
+  const toggleActive = (id) => {
+    const p = profils.find((x) => x.id === id)
+    setProfils((list) => list.map((x) => (x.id === id ? { ...x, active: !x.active } : x)))
+    logAction('Profils', p?.active ? 'Compte suspendu' : 'Compte réactivé', p?.name ?? id)
+  }
+  const sendReset = (id) => {
+    setResetSentAt((r) => ({ ...r, [id]: '10/07/2026 · 14:32' }))
+    logAction('Profils', 'Réinitialisation mot de passe demandée', profils.find((p) => p.id === id)?.name ?? id)
+  }
+  const deleteProfile = (id) => {
+    const p = profils.find((x) => x.id === id)
+    setProfils((list) => list.filter((x) => x.id !== id))
+    logAction('Profils', 'Profil supprimé', p?.name ?? id)
+    close()
+  }
 
   return (
     <div>

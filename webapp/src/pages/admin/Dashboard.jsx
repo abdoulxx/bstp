@@ -6,6 +6,8 @@ import DonutChart from '../../components/ui/DonutChart.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { admDashStats, admValidationsTrend, admStatusBreakdown, admActivity } from '../../data/admin.js'
+import { useAdminData } from '../../context/AdminDataContext.jsx'
+import AgentDashboard from './AgentDashboard.jsx'
 
 const QUICK_LINKS = [
   { icon: 'Tray', label: 'File de validation', to: '/admin/validation' },
@@ -17,7 +19,11 @@ const QUICK_LINKS = [
 
 export default function Dashboard() {
   const navigate = useNavigate()
+  const { adminProfile } = useAdminData()
   const [primaryStats, delaiStat, conversionStat] = [admDashStats.slice(0, 4), admDashStats[4], admDashStats[5]]
+
+  if (adminProfile.role === 'Agent terrain') return <AgentDashboard />
+
   return (
     <div>
       <div className="mb-5.5">

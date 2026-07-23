@@ -1,7 +1,4 @@
-import { useNavigate } from 'react-router-dom'
-
-export default function TopBar({ space }) {
-  const navigate = useNavigate()
+export default function TopBar() {
   return (
     <header className="h-16 shrink-0 bg-white border-b border-border shadow-[0_1px_3px_rgba(16,24,64,.05)] flex items-center gap-5 px-6 z-20">
       <div className="flex items-center gap-3 min-w-65">
@@ -13,25 +10,6 @@ export default function TopBar({ space }) {
       </div>
 
       <div className="flex-1" />
-
-      <div className="flex bg-panel border border-border rounded-[10px] p-[3px]">
-        <button
-          onClick={() => navigate('/entreprise/dashboard')}
-          className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold cursor-pointer transition-colors ${
-            space === 'entreprise' ? 'bg-navy text-white' : 'text-muted'
-          }`}
-        >
-          Espace Entreprise
-        </button>
-        <button
-          onClick={() => navigate('/admin/dashboard')}
-          className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold cursor-pointer transition-colors ${
-            space === 'admin' ? 'bg-navy text-white' : 'text-muted'
-          }`}
-        >
-          Administration BSTP
-        </button>
-      </div>
     </header>
   )
 }

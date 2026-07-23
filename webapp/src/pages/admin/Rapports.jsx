@@ -12,7 +12,9 @@ const STATUS_OPTIONS = ['Toutes', 'Rapport déposé', 'Planifiée', 'En retard']
 const RECO_OPTIONS = ['Favorable', 'Réservé', 'Défavorable']
 
 export default function Rapports() {
-  const { visites, submitReport: submitReportCtx, selectedVisitNcc, openVisit, closeVisit } = useAdminData()
+  const { visites: allVisites, submitReport: submitReportCtx, selectedVisitNcc, openVisit, closeVisit, adminProfile } = useAdminData()
+  const isAgent = adminProfile.role === 'Agent terrain'
+  const visites = isAgent ? allVisites.filter((v) => v.agent === adminProfile.name) : allVisites
 
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('Toutes')
@@ -66,8 +68,12 @@ export default function Rapports() {
     <div>
       <div className="mb-5.5">
         <div className="text-xs font-bold text-green tracking-wide uppercase mb-1.5">Administration BSTP-CI</div>
-        <h1 className="font-heading text-2xl font-extrabold tracking-tight m-0">Rapports & visites terrain</h1>
-        <p className="mt-1.5 text-muted text-sm">Planification des visites et dépôt des rapports par les agents terrain.</p>
+        <h1 className="font-heading text-2xl font-extrabold tracking-tight m-0">{isAgent ? 'Mes rapports de visite' : 'Rapports & visites terrain'}</h1>
+        <p className="mt-1.5 text-muted text-sm">
+          {isAgent
+            ? 'Vos visites assignées et le dépôt de vos rapports terrain.'
+            : 'Planification des visites et dépôt des rapports par les agents terrain.'}
+        </p>
       </div>
 
       <div className="flex items-center gap-3 mb-3.5 flex-wrap">

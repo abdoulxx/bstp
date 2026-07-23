@@ -2,6 +2,8 @@
 // "Aujourd'hui" fictif de la maquette : 10 juillet 2026 (cohérent avec les échéances affichées ailleurs).
 export const TODAY_DAY = 10
 
+export const ROLES = ['Agent terrain', 'Administrateur fonctionnel', 'Administrateur technique', 'Direction Générale']
+
 // Les 4 premiers sont affichés en StatCard ; les 2 derniers ("secondaires") sont
 // repris en petit texte dans les en-têtes des cartes graphiques du dashboard admin.
 export const admDashStats = [
@@ -227,6 +229,61 @@ export const payStats = [
   { label: 'Paiements échoués', value: '7', unit: 'à relancer', color: '#ef7d18' },
   { label: 'Impayés / échéances', value: '3', unit: 'relances envoyées', color: '#c0392b' },
 ]
+
+// ---------- Journal d'audit ----------
+
+export const AUDIT_CATEGORIES = ['Validation', 'Rapports', 'Paiements', 'Profils', 'Tarification', 'Compte', 'Système']
+
+const IP = {
+  'K. Traoré': '10.12.4.18',
+  'M. Koné': '10.12.4.25',
+  'A. Bamba': '10.12.4.31',
+  'F. Diallo': '10.12.4.44',
+  'S. Ouattara': '10.12.2.11',
+  'D. Yao': '10.12.1.5',
+  'R. Coulibaly': '10.12.9.60',
+}
+
+export const auditLogSeed = [
+  { id: 'a1', category: 'Compte', action: 'Connexion réussie (SSO Keycloak)', target: 'K. Traoré', detail: 'MFA validé', author: 'K. Traoré', date: `${TODAY_DAY}/07 · 08:02`, ip: IP['K. Traoré'] },
+  { id: 'a2', category: 'Paiements', action: 'Relance de paiement envoyée', target: 'TX-9840 — Sahel Logistics', detail: 'Notification e-mail', author: 'S. Ouattara', date: '07/07 · 08:52', ip: IP['S. Ouattara'] },
+  { id: 'a3', category: 'Système', action: 'Paiement échoué (webhook agrégateur)', target: 'TX-9840 — Sahel Logistics', detail: 'Carte Visa — 5 000 000 FCFA', author: 'Système (agrégateur)', date: '06/07 · 17:45', ip: '—' },
+  { id: 'a4', category: 'Paiements', action: 'Paiement confirmé (webhook agrégateur)', target: 'IvoireConstruct SARL', detail: 'Orange Money — 2 500 000 FCFA', author: 'Système (agrégateur)', date: '07/07 · 14:22', ip: '—' },
+  { id: 'a5', category: 'Validation', action: 'Soumission approuvée', target: 'Sahel Logistics SARL', detail: 'NCC CI-2021-B-3042', author: 'K. Traoré', date: '05/07 · 09:14', ip: IP['K. Traoré'] },
+  { id: 'a6', category: 'Rapports', action: 'Rapport de visite déposé', target: 'Sahel Logistics SARL', detail: 'Recommandation : Favorable · effectif constaté 58', author: 'K. Traoré', date: '05/07 · 09:10', ip: IP['K. Traoré'] },
+  { id: 'a7', category: 'Rapports', action: 'Visite terrain planifiée', target: 'AgroPlus CI', detail: 'Zone Bouaké — 08/07/2026', author: 'M. Koné', date: '04/07 · 16:40', ip: IP['M. Koné'] },
+  { id: 'a8', category: 'Rapports', action: 'Visite terrain planifiée', target: 'TechnoServ SA', detail: 'Zone Plateau — 09/07/2026', author: 'K. Traoré', date: '03/07 · 11:05', ip: IP['K. Traoré'] },
+  { id: 'a9', category: 'Validation', action: 'Soumission rejetée', target: 'Bâti Plus CI', detail: 'Dossier technique incomplet', author: 'K. Traoré', date: '03/07 · 09:40', ip: IP['K. Traoré'] },
+  { id: 'a10', category: 'Profils', action: 'Compte suspendu', target: 'R. Coulibaly', detail: 'Administrateur technique', author: 'S. Ouattara', date: '01/07 · 10:05', ip: IP['S. Ouattara'] },
+  { id: 'a11', category: 'Rapports', action: 'Visite terrain reportée', target: 'Port Bâtir SARL', detail: 'Zone Marcory — report au 12/07', author: 'A. Bamba', date: '30/06 · 15:12', ip: IP['A. Bamba'] },
+  { id: 'a12', category: 'Système', action: 'Pièce justificative validée (antivirus)', target: 'Groupe Diarra Travaux', detail: 'RCCM_2026.pdf — ClamAV : sain', author: 'Système (ClamAV)', date: '29/06 · 13:08', ip: '—' },
+  { id: 'a13', category: 'Système', action: 'Pièce justificative rejetée (menace détectée)', target: 'Confort Habitat SARL', detail: 'Dossier_technique.pdf — signature détectée', author: 'Système (ClamAV)', date: '28/06 · 09:33', ip: '—' },
+  { id: 'a14', category: 'Validation', action: 'Demande de correction rejetée', target: 'IvoireConstruct SARL', detail: 'Secteur secondaire — pièce manquante', author: 'K. Traoré', date: '02/06 · 11:20', ip: IP['K. Traoré'] },
+  { id: 'a15', category: 'Validation', action: 'Demande de correction approuvée', target: 'IvoireConstruct SARL', detail: "Adresse du siège : Cocody → Marcory Zone 4", author: 'K. Traoré', date: '10/06 · 09:55', ip: IP['K. Traoré'] },
+  { id: 'a16', category: 'Paiements', action: 'Abonnement souscrit', target: 'Premium', detail: 'Atlantique BTP — 2 500 000 FCFA', author: 'Atlantique BTP', date: '27/06 · 10:44', ip: '—' },
+  { id: 'a17', category: 'Paiements', action: 'Abonnement renouvelé', target: 'Adhérente', detail: 'AgroPlus CI — 1 200 000 FCFA', author: 'AgroPlus CI', date: '25/06 · 16:02', ip: '—' },
+  { id: 'a18', category: 'Profils', action: 'Profil créé', target: 'F. Diallo', detail: 'Rôle : Agent terrain', author: 'S. Ouattara', date: '24/06 · 14:18', ip: IP['S. Ouattara'] },
+  { id: 'a19', category: 'Rapports', action: 'Rapport de visite déposé', target: 'Port Bâtir SARL', detail: 'Recommandation : Réservé · effectif constaté 27', author: 'A. Bamba', date: '22/06 · 17:30', ip: IP['A. Bamba'] },
+  { id: 'a20', category: 'Validation', action: 'Soumission approuvée', target: 'Ivoire VRD Services', detail: 'NCC CI-2024-B-8821', author: 'M. Koné', date: '20/06 · 10:12', ip: IP['M. Koné'] },
+  { id: 'a21', category: 'Tarification', action: 'Tarif modifié', target: 'Platinium', detail: '4 500 000 → 5 000 000 FCFA', author: 'D. Yao', date: '18/06 · 09:00', ip: IP['D. Yao'] },
+  { id: 'a22', category: 'Profils', action: 'Réinitialisation mot de passe demandée', target: 'M. Koné', detail: 'Agent terrain', author: 'M. Koné', date: '17/06 · 08:20', ip: IP['M. Koné'] },
+  { id: 'a23', category: 'Système', action: 'Export de données effectué', target: 'Journal d’audit', detail: 'Export CSV — 30 derniers jours', author: 'S. Ouattara', date: '16/06 · 15:47', ip: IP['S. Ouattara'] },
+  { id: 'a24', category: 'Rapports', action: 'Visite terrain planifiée', target: 'Confort Habitat SARL', detail: 'Zone Cocody — 26/06/2026', author: 'F. Diallo', date: '15/06 · 11:29', ip: IP['F. Diallo'] },
+  { id: 'a25', category: 'Compte', action: 'Profil administrateur modifié', target: 'S. Ouattara', detail: 'Numéro de téléphone mis à jour', author: 'S. Ouattara', date: '12/06 · 09:15', ip: IP['S. Ouattara'] },
+  { id: 'a26', category: 'Paiements', action: 'Remboursement effectué', target: 'TX-9812 — TechnoServ SA', detail: '2 500 000 FCFA', author: 'S. Ouattara', date: '10/06 · 14:36', ip: IP['S. Ouattara'] },
+  { id: 'a27', category: 'Profils', action: 'Compte réactivé', target: 'R. Coulibaly', detail: 'Administrateur technique', author: 'D. Yao', date: '05/06 · 16:50', ip: IP['D. Yao'] },
+  { id: 'a28', category: 'Validation', action: 'Soumission approuvée', target: 'TechnoServ SA', detail: 'NCC CI-2020-A-2290', author: 'K. Traoré', date: '28/05 · 10:30', ip: IP['K. Traoré'] },
+]
+
+export const CATEGORY_ICON = {
+  Validation: 'Tray',
+  Rapports: 'MapTrifold',
+  Paiements: 'Money',
+  Profils: 'ShieldCheck',
+  Tarification: 'CreditCard',
+  Compte: 'GearSix',
+  Système: 'CircleNotch',
+}
 
 // ---------- Gestion des profils ----------
 

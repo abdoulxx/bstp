@@ -2,11 +2,12 @@ import { useState } from 'react'
 import Card from '../../components/ui/Card.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
+import { ROLES } from '../../data/admin.js'
 
 export default function Parametres() {
   const { adminProfile, updateAdminProfile, changePassword } = useAdminData()
 
-  const [profileDraft, setProfileDraft] = useState({ name: adminProfile.name, email: adminProfile.email })
+  const [profileDraft, setProfileDraft] = useState({ name: adminProfile.name, email: adminProfile.email, role: adminProfile.role })
   const [profileSaved, setProfileSaved] = useState(false)
 
   const [pwd, setPwd] = useState({ current: '', next: '', confirm: '' })
@@ -62,6 +63,17 @@ export default function Parametres() {
               onChange={(e) => { setProfileDraft((d) => ({ ...d, email: e.target.value })); setProfileSaved(false) }}
               className="px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-sm font-mono"
             />
+          </label>
+          <label className="flex flex-col gap-1.5 col-span-2">
+            <span className="text-[13px] font-semibold">Rôle</span>
+            <select
+              value={profileDraft.role}
+              onChange={(e) => { setProfileDraft((d) => ({ ...d, role: e.target.value })); setProfileSaved(false) }}
+              className="px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-sm bg-white"
+            >
+              {ROLES.map((r) => <option key={r}>{r}</option>)}
+            </select>
+            <span className="text-[11.5px] text-muted">Détermine le tableau de bord et le menu affichés (RBAC).</span>
           </label>
         </div>
         <div className="flex items-center gap-3">

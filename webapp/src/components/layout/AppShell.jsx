@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import TopBar from './TopBar.jsx'
 import Sidebar from './Sidebar.jsx'
 import Icon from '../ui/Icon.jsx'
-import { entNav, admNav } from '../../lib/nav.js'
+import AdminRoleSwitch from './AdminRoleSwitch.jsx'
+import { entNav, admNav, admNavAgent } from '../../lib/nav.js'
 
 export default function AppShell({ space, userName, userRole, onLogout }) {
   const location = useLocation()
-  const items = space === 'entreprise' ? entNav : admNav
+  const items = space === 'entreprise' ? entNav : (userRole === 'Agent terrain' ? admNavAgent : admNav)
 
   const footer = (
     <div className="m-2 mt-3 p-3 rounded-xl bg-panel border border-border flex items-center gap-2.5">
@@ -27,9 +28,14 @@ export default function AppShell({ space, userName, userRole, onLogout }) {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      <TopBar space={space} />
+      <TopBar />
       <div className="flex-1 flex overflow-hidden">
-        <Sidebar groupLabel={space === 'entreprise' ? 'Espace Entreprise' : 'Administration BSTP-CI'} items={items} footer={footer} />
+        <Sidebar
+          groupLabel={space === 'entreprise' ? 'Espace Entreprise' : 'Administration BSTP-CI'}
+          items={items}
+          footer={footer}
+          topExtra={space === 'admin' ? <AdminRoleSwitch /> : null}
+        />
         <main className="flex-1 overflow-y-auto bg-bg">
           <div className="mx-auto px-10 pt-7 pb-15" style={{ maxWidth: 1520 }}>
             <AnimatePresence mode="wait">

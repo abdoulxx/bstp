@@ -2,12 +2,13 @@ import { NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Icon from '../ui/Icon.jsx'
 
-export default function Sidebar({ groupLabel, items, footer }) {
+export default function Sidebar({ groupLabel, items, footer, topExtra }) {
   return (
     <aside className="w-64 shrink-0 bg-white border-r border-border flex flex-col overflow-y-auto p-3 shadow-[1px_0_3px_rgba(16,24,64,.04)] relative z-10">
       <div className="px-2.5 pt-1.5 pb-3 text-[11px] font-bold tracking-wide uppercase text-faint">
         {groupLabel}
       </div>
+      {topExtra}
       <nav className="flex flex-col gap-0.5">
         {items.map((item) => (
           <NavLink key={item.to} to={item.to} className="relative">

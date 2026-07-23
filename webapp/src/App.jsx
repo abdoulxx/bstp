@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import './lib/chartSetup.js'
 import AppShell from './components/layout/AppShell.jsx'
 import Login from './pages/Login.jsx'
+import AdminLogin from './pages/AdminLogin.jsx'
 import { AdminDataProvider, useAdminData } from './context/AdminDataContext.jsx'
 import { PricingProvider } from './context/PricingContext.jsx'
 
@@ -22,15 +23,16 @@ import AAgents from './pages/admin/Agents.jsx'
 import APaiements from './pages/admin/Paiements.jsx'
 import AProfils from './pages/admin/Profils.jsx'
 import AGestionAbonnement from './pages/admin/GestionAbonnement.jsx'
+import AAuditLog from './pages/admin/AuditLog.jsx'
 import AParametres from './pages/admin/Parametres.jsx'
 
 function Protected({ isLoggedIn, space, onLogout, userName, userRole }) {
-  if (!isLoggedIn) return <Navigate to="/login" replace />
+  if (!isLoggedIn) return <Navigate to={space === 'admin' ? '/admin/login' : '/login'} replace />
   return (
     <AppShell
       space={space}
       userName={userName ?? (space === 'entreprise' ? 'IvoireConstruct SARL' : 'K. Traoré')}
-      userRole={userRole ?? (space === 'entreprise' ? 'Compte entreprise · Premium' : 'Agent validation · BSTP-CI')}
+      userRole={userRole ?? (space === 'entreprise' ? 'Compte entreprise · Premium' : 'Agent terrain')}
       onLogout={onLogout}
     />
   )
@@ -59,6 +61,7 @@ export default function App() {
     <PricingProvider>
       <Routes>
         <Route path="/login" element={<Login onLogin={login} />} />
+        <Route path="/admin/login" element={<AdminLogin onLogin={login} />} />
 
         {/* Auto-enregistrement : formulaire public, une entreprise pas encore inscrite n'a pas de session
             ni de coquille applicative (pas de sidebar/topbar) — elle n'existe pas encore dans le système. */}
@@ -89,6 +92,7 @@ export default function App() {
           <Route path="paiements" element={<APaiements />} />
           <Route path="profils" element={<AProfils />} />
           <Route path="abonnement" element={<AGestionAbonnement />} />
+          <Route path="audit" element={<AAuditLog />} />
           <Route path="parametres" element={<AParametres />} />
         </Route>
 
