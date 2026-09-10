@@ -148,6 +148,7 @@ export const payMethods = [
 ]
 
 export const alerts = [
+  { icon: 'ClockCounterClockwise', color: '#ef7d18', bg: '#fdf1e5', title: 'Mise à jour annuelle des données requise', body: "Merci de mettre à jour votre fiche d'entreprise avant le 30/09/2026 (renouvellement annuel obligatoire).", time: 'Il y a 1 j', unread: true },
   { icon: 'CheckCircle', color: '#3f9540', bg: '#eaf4ea', title: 'Votre fiche a été validée', body: 'La BSTP-CI a validé votre fiche après la visite terrain du 02/07.', time: 'Il y a 2 h', unread: true },
   { icon: 'FileText', color: '#1f2a6b', bg: '#eef1fb', title: 'Nouveau rapport disponible', body: 'Le rapport de diagnostic technique est consultable dans « Ma fiche ».', time: 'Il y a 5 h', unread: true },
   { icon: 'Warning', color: '#ef7d18', bg: '#fdf1e5', title: 'Abonnement — échéance dans 30 jours', body: 'Renouvelez votre offre Premium avant le 12/03/2027.', time: 'Hier', unread: true },

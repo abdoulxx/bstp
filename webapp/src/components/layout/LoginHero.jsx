@@ -34,8 +34,8 @@ export default function LoginHero() {
           Le guichet unique de la sous-traitance en Côte d'Ivoire
         </h1>
         <p className="text-[14.5px] text-[#c3c8e6] leading-relaxed max-w-[420px] mb-7">
-          Pour un répertoire d'entreprises labellisées, fiable et à jour : recensement, validation terrain
-          et pilotage de la sous-traitance pour tous les acteurs du BTP en Côte d'Ivoire.
+          Pour un répertoire d'entreprises labellisées, fiable et à jour : recensement, validation terrain,
+          perfectionnement et pilotage de la sous-traitance pour tous les secteurs économiques en Côte d'Ivoire.
         </p>
         <Stagger className="flex gap-3.5">
           {LOGIN_STATS.map((s) => (

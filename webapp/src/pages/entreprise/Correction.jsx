@@ -64,7 +64,7 @@ export default function Correction() {
         </Card>
 
         <Card className="p-5.5 self-start">
-          <h3 className="font-heading text-[15px] font-bold mb-4">Nouvelle demande</h3>
+          <h3 className="font-heading text-[15px] font-bold mb-4">Demande de mise à jour</h3>
           <label className="flex flex-col gap-1.5 mb-3.5">
             <span className="text-[13px] font-semibold">Champ concerné</span>
             <select

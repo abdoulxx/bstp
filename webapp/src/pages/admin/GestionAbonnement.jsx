@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Card from '../../components/ui/Card.jsx'
 import { usePricing } from '../../context/PricingContext.jsx'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
+import { formatAmount } from '../../lib/format.js'
 
 export default function GestionAbonnement() {
   const { plans, updatePlanPrice } = usePricing()
@@ -38,7 +39,7 @@ export default function GestionAbonnement() {
               ) : (
                 <input
                   value={priceDrafts[p.id]}
-                  onChange={(e) => { setPriceDrafts((d) => ({ ...d, [p.id]: e.target.value })); setSavedPlanId(null) }}
+                  onChange={(e) => { setPriceDrafts((d) => ({ ...d, [p.id]: formatAmount(e.target.value) })); setSavedPlanId(null) }}
                   className="px-3.5 py-2 border border-[#d6dae6] rounded-lg text-sm font-mono tabular-nums"
                 />
               )}

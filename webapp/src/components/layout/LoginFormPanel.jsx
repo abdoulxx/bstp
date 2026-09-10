@@ -18,7 +18,7 @@ export default function LoginFormPanel({ eyebrow, eyebrowColor, title, subtitle,
 
           <label className="flex flex-col gap-1.5 mb-3">
             <span className="text-[13px] font-semibold">Mot de passe</span>
-            <input type="password" placeholder="••••••••••" className="px-3.5 py-3 border border-[#d6dae6] rounded-[10px] text-sm" />
+            <input type="password" className="px-3.5 py-3 border border-[#d6dae6] rounded-[10px] text-sm" />
           </label>
 
           <div className="flex items-center justify-between mb-5.5">
