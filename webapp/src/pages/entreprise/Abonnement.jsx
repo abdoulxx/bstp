@@ -41,8 +41,8 @@ export default function Abonnement() {
                 <div className="h-px bg-[#f0f1f5] my-4" />
                 <div className="flex flex-col gap-2 flex-1">
                   {p.feats.map((f) => (
-                    <div key={f} className="flex gap-2 text-[12.5px] text-[#4a5266]">
-                      <Icon name="CheckCircle" size={15} color="#3f9540" />
+                    <div key={f} className="flex items-start gap-2 text-[12.5px] text-[#4a5266]">
+                      <Icon name="CheckCircle" size={15} color="#3f9540" className="shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </div>
                   ))}

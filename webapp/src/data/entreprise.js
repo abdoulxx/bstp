@@ -134,8 +134,8 @@ export const employmentTrend = {
 
 export const plans = [
   { id: 'enregistree', name: 'Enregistrée', price: 'Gratuit', period: '', feats: ['Fiche entreprise', "Visible dans l'annuaire", 'Dépôt de pièces'], current: false, accent: '#9aa1b4' },
-  { id: 'adherente', name: 'Adhérente', price: '1 200 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées'], current: false, accent: '#3f9540' },
-  { id: 'premium', name: 'Premium', price: '2 500 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic'], current: true, accent: '#1f2a6b' },
+  { id: 'adherente', name: 'Adhérente', price: '1 200 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées', 'Contribution au fonds de garantie', "Donne droit à l'adhésion"], current: false, accent: '#3f9540' },
+  { id: 'premium', name: 'Premium', price: '2 500 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic', 'Visite terrain pour diagnostic stratégique', 'Accès à la base de données des entreprises labellisées', 'Bénéficier de marchés'], current: true, accent: '#1f2a6b' },
   { id: 'platinium', name: 'Platinium', price: '5 000 000', period: 'FCFA / an', feats: ['Tout Premium', 'Mise en avant recherche', 'Export de données', 'Accompagnement dédié'], current: false, accent: '#ef7d18' },
 ]
 
