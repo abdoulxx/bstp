@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import './lib/chartSetup.js'
 import AppShell from './components/layout/AppShell.jsx'
+import Maintenance from './pages/Maintenance.jsx'
 import Login from './pages/Login.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import { AdminDataProvider, useAdminData } from './context/AdminDataContext.jsx'
@@ -45,8 +46,17 @@ function AdminShell({ isLoggedIn, onLogout }) {
 
 const SESSION_KEY = 'bstp_logged_in'
 
+// Coupe-circuit démo/client : désactive la mise en ligne du site tant que le
+// développement n'est pas prêt à être montré. Mettre VITE_MAINTENANCE_MODE=false
+// dans un .env.local pour continuer à développer normalement en local ; le
+// déploiement client (Vercel) reste en construction tant que la variable
+// n'y est pas explicitement mise à "false".
+const MAINTENANCE_MODE = import.meta.env.VITE_MAINTENANCE_MODE !== 'false'
+
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem(SESSION_KEY) === 'true')
+
+  if (MAINTENANCE_MODE) return <Maintenance />
 
   const login = () => {
     localStorage.setItem(SESSION_KEY, 'true')
