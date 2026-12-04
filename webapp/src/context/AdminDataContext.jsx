@@ -39,7 +39,7 @@ export function AdminDataProvider({ children }) {
 
   const submitReport = (ncc, report) => {
     setSubmittedReports((r) => ({ ...r, [ncc]: report }))
-    logAction('Rapports', 'Rapport de visite déposé', visites.find((v) => v.ncc === ncc)?.entreprise ?? ncc, `Recommandation : ${report.recommandation}`)
+    logAction('Rapports', 'Rapport de visite déposé', visites.find((v) => v.ncc === ncc)?.entreprise ?? ncc, 'Diagnostic SWOT/PESTEL et plan d\'action déposés')
   }
 
   const sendRelance = (id) => {

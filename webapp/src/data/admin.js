@@ -112,12 +112,22 @@ export const visitesBase = [
     report: {
       constat: "Locaux visités le 05/07 : entrepôt et bureaux conformes à la déclaration. Activité de transport et logistique confirmée sur site.",
       effectifConstate: '58',
-      recommandation: 'Favorable',
       depotDate: '05/07/2026',
       forces: 'Flotte de véhicules récente, entrepôt bien organisé, personnel qualifié et fidélisé.',
-      besoinsFaiblesses: "Système de suivi des livraisons encore manuel — gagnerait à être informatisé.",
+      faiblesses: "Système de suivi des livraisons encore manuel — gagnerait à être informatisé.",
       opportunites: "Forte demande logistique liée aux chantiers BTP en cours dans la zone de Yopougon.",
       menaces: "Concurrence de transporteurs informels pratiquant des tarifs plus bas.",
+      besoins: "Accompagnement pour la digitalisation du suivi logistique et formation du personnel aux nouveaux outils.",
+      docPointsCles: '20_points_cles_sahel.pdf',
+      docPrediagnostic: 'rapport_prediagnostic_sahel.pdf',
+      docRapportVisite: 'rapport_visite_sahel.pdf',
+      pestelPolitique: "Zone logistique stable, soutenue par les autorités portuaires.",
+      pestelEconomique: "Coût du carburant en hausse, pression sur les marges de transport.",
+      pestelSocioculturel: "Bon ancrage local, personnel majoritairement recruté à Yopougon.",
+      pestelTechnologique: "Suivi des livraisons encore manuel, faible digitalisation.",
+      pestelEcologique: "Flotte récente mais aucune démarche de réduction d'émissions engagée.",
+      pestelLegal: "Conforme aux exigences RCCM et DGI en vigueur.",
+      planAction: "Accompagner l'informatisation du suivi des livraisons et engager une réflexion sur le renouvellement énergétique de la flotte d'ici 18 mois.",
     } },
   { ncc: 'CI-2022-C-5511', entreprise: 'AgroPlus CI', agent: 'M. Koné', zone: 'Bouaké', date: '08/07/2026', statut: 'Planifiée', report: null },
   { ncc: 'CI-2020-A-2290', entreprise: 'TechnoServ SA', agent: 'K. Traoré', zone: 'Plateau', date: '09/07/2026', statut: 'Planifiée', report: null },
@@ -130,8 +140,6 @@ export const VISITE_STATUS_STYLE = {
   'En retard': { color: '#c0392b', bg: '#fbecea' },
 }
 
-export const RECO_COLOR = { Favorable: '#2e7031', Réservé: '#ef7d18', Défavorable: '#c0392b' }
-
 export function buildVisites(submittedReports) {
   return visitesBase.map((v) => {
     const submitted = submittedReports[v.ncc]
@@ -142,7 +150,7 @@ export function buildVisites(submittedReports) {
       ...v,
       statut,
       ...style,
-      report: report ? { ...report, recoColor: RECO_COLOR[report.recommandation] || '#4a5266' } : null,
+      report,
     }
   })
 }

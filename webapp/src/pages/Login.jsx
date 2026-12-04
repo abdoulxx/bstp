@@ -23,7 +23,7 @@ export default function Login({ onLogin }) {
         identifierField={
           <label className="flex flex-col gap-1.5 mb-4">
             <span className="text-[13px] font-semibold">Numéro NCC</span>
-            <input placeholder="CI-2019-A-1847" className="px-3.5 py-3 border border-[#d6dae6] rounded-[10px] font-mono text-sm" />
+            <input className="px-3.5 py-3 border border-[#d6dae6] rounded-[10px] font-mono text-sm" />
           </label>
         }
       >

@@ -134,8 +134,8 @@ export const employmentTrend = {
 
 export const plans = [
   { id: 'enregistree', name: 'Enregistrée', price: 'Gratuit', period: '', feats: ['Fiche entreprise', "Visible dans l'annuaire", 'Dépôt de pièces'], current: false, accent: '#9aa1b4' },
-  { id: 'adherente', name: 'Adhérente', price: '1 200 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées'], current: false, accent: '#3f9540' },
-  { id: 'premium', name: 'Premium', price: '2 500 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic'], current: true, accent: '#1f2a6b' },
+  { id: 'adherente', name: 'Adhérente', price: '1 200 000', period: 'FCFA / an', feats: ['Tout Enregistrée', 'KPI sectoriels de base', 'Alertes personnalisées', 'Contribution au fonds de garantie', "Donne droit à l'adhésion"], current: false, accent: '#3f9540' },
+  { id: 'premium', name: 'Premium', price: '2 500 000', period: 'FCFA / an', feats: ['Tout Adhérente', 'Tous les KPI sectoriels', 'Visibilité renforcée', 'Rapports de diagnostic', 'Visite terrain pour diagnostic stratégique', 'Accès à la base de données des entreprises labellisées', 'Bénéficier de marchés'], current: true, accent: '#1f2a6b' },
   { id: 'platinium', name: 'Platinium', price: '5 000 000', period: 'FCFA / an', feats: ['Tout Premium', 'Mise en avant recherche', 'Export de données', 'Accompagnement dédié'], current: false, accent: '#ef7d18' },
 ]
 
@@ -148,6 +148,7 @@ export const payMethods = [
 ]
 
 export const alerts = [
+  { icon: 'ClockCounterClockwise', color: '#ef7d18', bg: '#fdf1e5', title: 'Mise à jour annuelle des données requise', body: "Merci de mettre à jour votre fiche d'entreprise avant le 30/09/2026 (renouvellement annuel obligatoire).", time: 'Il y a 1 j', unread: true },
   { icon: 'CheckCircle', color: '#3f9540', bg: '#eaf4ea', title: 'Votre fiche a été validée', body: 'La BSTP-CI a validé votre fiche après la visite terrain du 02/07.', time: 'Il y a 2 h', unread: true },
   { icon: 'FileText', color: '#1f2a6b', bg: '#eef1fb', title: 'Nouveau rapport disponible', body: 'Le rapport de diagnostic technique est consultable dans « Ma fiche ».', time: 'Il y a 5 h', unread: true },
   { icon: 'Warning', color: '#ef7d18', bg: '#fdf1e5', title: 'Abonnement — échéance dans 30 jours', body: 'Renouvelez votre offre Premium avant le 12/03/2027.', time: 'Hier', unread: true },

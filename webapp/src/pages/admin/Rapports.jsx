@@ -9,7 +9,26 @@ import { Stagger, StaggerItem } from '../../components/ui/Stagger.jsx'
 import { useAdminData } from '../../context/AdminDataContext.jsx'
 
 const STATUS_OPTIONS = ['Toutes', 'Rapport déposé', 'Planifiée', 'En retard']
-const RECO_OPTIONS = ['Favorable', 'Réservé', 'Défavorable']
+const SWOT_FIELDS = [
+  { key: 'forces', label: 'Forces', placeholder: 'Atouts constatés : savoir-faire, équipement, organisation…' },
+  { key: 'faiblesses', label: 'Faiblesses', placeholder: 'Faiblesses relevées lors de la visite…' },
+  { key: 'opportunites', label: 'Opportunités', placeholder: 'Marchés, partenariats ou évolutions favorables identifiés…' },
+  { key: 'menaces', label: 'Menaces', placeholder: 'Risques concurrentiels, réglementaires ou sectoriels…' },
+  { key: 'besoins', label: 'Besoins', placeholder: "Besoins d'accompagnement identifiés…" },
+]
+const DIAGNOSTIC_DOCS = [
+  { key: 'docPointsCles', label: '20 points clés' },
+  { key: 'docPrediagnostic', label: 'Rapport pré-diagnostic' },
+  { key: 'docRapportVisite', label: 'Rapport de visite' },
+]
+const PESTEL_FIELDS = [
+  { key: 'pestelPolitique', label: 'Politique', placeholder: "Réglementation, stabilité institutionnelle, soutien public…" },
+  { key: 'pestelEconomique', label: 'Économique', placeholder: "Coûts, marché, pouvoir d'achat, accès au financement…" },
+  { key: 'pestelSocioculturel', label: 'Socioculturel', placeholder: "Main-d'œuvre locale, image, attentes sociétales…" },
+  { key: 'pestelTechnologique', label: 'Technologique', placeholder: 'Digitalisation, innovation, équipements…' },
+  { key: 'pestelEcologique', label: 'Écologique', placeholder: 'Impact environnemental, gestion des déchets, énergie…' },
+  { key: 'pestelLegal', label: 'Légal', placeholder: 'Conformité réglementaire, litiges, normes sectorielles…' },
+]
 
 export default function Rapports() {
   const { visites: allVisites, submitReport: submitReportCtx, selectedVisitNcc, openVisit, closeVisit, adminProfile } = useAdminData()
@@ -21,11 +40,21 @@ export default function Rapports() {
   const [draft, setDraft] = useState({
     constat: '',
     effectifConstate: '',
-    recommandation: 'Favorable',
     forces: '',
-    besoinsFaiblesses: '',
+    faiblesses: '',
     opportunites: '',
     menaces: '',
+    besoins: '',
+    pestelPolitique: '',
+    pestelEconomique: '',
+    pestelSocioculturel: '',
+    pestelTechnologique: '',
+    pestelEcologique: '',
+    pestelLegal: '',
+    planAction: '',
+    docPointsCles: '',
+    docPrediagnostic: '',
+    docRapportVisite: '',
   })
 
   const filtered = visites.filter((v) => {
@@ -42,23 +71,44 @@ export default function Rapports() {
     setDraft({
       constat: '',
       effectifConstate: '',
-      recommandation: 'Favorable',
       forces: '',
-      besoinsFaiblesses: '',
+      faiblesses: '',
       opportunites: '',
       menaces: '',
+      besoins: '',
+      pestelPolitique: '',
+      pestelEconomique: '',
+      pestelSocioculturel: '',
+      pestelTechnologique: '',
+      pestelEcologique: '',
+      pestelLegal: '',
+      planAction: '',
+      docPointsCles: '',
+      docPrediagnostic: '',
+      docRapportVisite: '',
     })
   }
   const close = () => closeVisit()
+  const setDraftFile = (key) => (e) => setDraft((d) => ({ ...d, [key]: e.target.files?.[0]?.name ?? '' }))
   const submitReport = () => {
     submitReportCtx(selectedVisitNcc, {
       constat: draft.constat.trim() || 'Visite effectuée, aucune anomalie relevée.',
       effectifConstate: draft.effectifConstate || '—',
-      recommandation: draft.recommandation,
       forces: draft.forces.trim() || '—',
-      besoinsFaiblesses: draft.besoinsFaiblesses.trim() || '—',
+      faiblesses: draft.faiblesses.trim() || '—',
       opportunites: draft.opportunites.trim() || '—',
       menaces: draft.menaces.trim() || '—',
+      besoins: draft.besoins.trim() || '—',
+      pestelPolitique: draft.pestelPolitique.trim() || '—',
+      pestelEconomique: draft.pestelEconomique.trim() || '—',
+      pestelSocioculturel: draft.pestelSocioculturel.trim() || '—',
+      pestelTechnologique: draft.pestelTechnologique.trim() || '—',
+      pestelEcologique: draft.pestelEcologique.trim() || '—',
+      pestelLegal: draft.pestelLegal.trim() || '—',
+      planAction: draft.planAction.trim() || '—',
+      docPointsCles: draft.docPointsCles,
+      docPrediagnostic: draft.docPrediagnostic,
+      docRapportVisite: draft.docRapportVisite,
       depotDate: '10/07/2026',
     })
     close()
@@ -133,22 +183,47 @@ export default function Rapports() {
               <>
                 <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-2">Constat terrain</h4>
                 <p className="mb-4.5 text-[13.5px] leading-relaxed">{selected.report.constat}</p>
-                <div className="grid grid-cols-2 gap-4 gap-x-6 mb-5">
+                <div className="mb-5">
                   <Field label="Effectif constaté" value={`${selected.report.effectifConstate} salariés`} />
-                  <Field label="Recommandation de l'agent" value={selected.report.recommandation} color={selected.report.recoColor} bold />
                 </div>
 
                 <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3 pt-4 border-t border-[#f0f1f5]">
-                  Commentaires de l'enquêteur
+                  Diagnostic SWOT
                 </h4>
-                <div className="flex flex-col gap-3.5 mb-2">
-                  <CommentBlock label="Avantages entreprise (forces)" value={selected.report.forces} />
-                  <CommentBlock label="Assistances entreprise (besoins & faiblesses)" value={selected.report.besoinsFaiblesses} />
-                  <CommentBlock label="Opportunités" value={selected.report.opportunites} />
-                  <CommentBlock label="Menaces" value={selected.report.menaces} />
+                <div className="flex flex-col gap-3.5 mb-5">
+                  {SWOT_FIELDS.map((f) => (
+                    <CommentBlock key={f.key} label={f.label} value={selected.report[f.key]} />
+                  ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-3.5 mt-1.5 border-t border-[#f0f1f5] text-[12.5px]">
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3 pt-4 border-t border-[#f0f1f5]">
+                  Documents
+                </h4>
+                <div className="flex flex-col gap-2 mb-5">
+                  {DIAGNOSTIC_DOCS.map((d) => (
+                    <div key={d.key} className="flex items-center gap-2.5 text-[13px]">
+                      <Icon name="FilePdf" size={16} className="text-faint shrink-0" />
+                      <span className="font-semibold">{d.label} :</span>
+                      <span className={selected.report[d.key] ? 'text-ink' : 'text-faint'}>{selected.report[d.key] || 'Non fourni'}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3 pt-4 border-t border-[#f0f1f5]">
+                  Diagnostic PESTEL
+                </h4>
+                <div className="grid grid-cols-2 gap-3.5 mb-5">
+                  {PESTEL_FIELDS.map((f) => (
+                    <CommentBlock key={f.key} label={f.label} value={selected.report[f.key]} />
+                  ))}
+                </div>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-2 pt-4 border-t border-[#f0f1f5]">
+                  Projet de plan d'action
+                </h4>
+                <p className="mb-2 text-[13.5px] leading-relaxed">{selected.report.planAction}</p>
+
+                <div className="flex items-center justify-between pt-3.5 mt-3.5 border-t border-[#f0f1f5] text-[12.5px]">
                   <span className="text-muted">Fait le <strong className="text-ink font-mono">{selected.report.depotDate}</strong></span>
                   <span className="text-muted">Par <strong className="text-ink">{selected.agent}</strong></span>
                 </div>
@@ -167,7 +242,7 @@ export default function Rapports() {
                     className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
                   />
                 </label>
-                <label className="flex flex-col gap-1.5 mb-4">
+                <label className="flex flex-col gap-1.5 mb-5">
                   <span className="text-[13px] font-semibold">Effectif constaté</span>
                   <input
                     value={draft.effectifConstate}
@@ -177,66 +252,80 @@ export default function Rapports() {
                     className="px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-sm"
                   />
                 </label>
-                <div className="mb-5">
-                  <span className="text-[13px] font-semibold block mb-2">Recommandation</span>
-                  <div className="flex gap-2">
-                    {RECO_OPTIONS.map((opt) => (
-                      <button
-                        key={opt}
-                        onClick={() => setDraft((d) => ({ ...d, recommandation: opt }))}
-                        className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold cursor-pointer ${draft.recommandation === opt ? 'bg-navy text-white' : 'bg-panel text-muted border border-border'}`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
 
                 <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-1 pt-4 border-t border-[#f0f1f5]">
-                  Commentaires de l'enquêteur
+                  Diagnostic SWOT
                 </h4>
                 <p className="mb-3.5 text-[12.5px] text-muted">Analyse qualitative de l'agent à l'issue de la visite terrain.</p>
 
-                <label className="flex flex-col gap-1.5 mb-3.5">
-                  <span className="text-[13px] font-semibold">Avantages entreprise (forces)</span>
-                  <textarea
-                    value={draft.forces}
-                    onChange={(e) => setDraft((d) => ({ ...d, forces: e.target.value }))}
-                    rows={2}
-                    placeholder="Atouts constatés : savoir-faire, équipement, organisation…"
-                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5 mb-3.5">
-                  <span className="text-[13px] font-semibold">Assistances entreprise (besoins & faiblesses)</span>
-                  <textarea
-                    value={draft.besoinsFaiblesses}
-                    onChange={(e) => setDraft((d) => ({ ...d, besoinsFaiblesses: e.target.value }))}
-                    rows={2}
-                    placeholder="Besoins d'accompagnement, faiblesses relevées…"
-                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5 mb-3.5">
-                  <span className="text-[13px] font-semibold">Opportunités</span>
-                  <textarea
-                    value={draft.opportunites}
-                    onChange={(e) => setDraft((d) => ({ ...d, opportunites: e.target.value }))}
-                    rows={2}
-                    placeholder="Marchés, partenariats ou évolutions favorables identifiés…"
-                    className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
-                  />
-                </label>
+                {SWOT_FIELDS.map((f, idx) => (
+                  <label key={f.key} className={`flex flex-col gap-1.5 ${idx === SWOT_FIELDS.length - 1 ? 'mb-5' : 'mb-3.5'}`}>
+                    <span className="text-[13px] font-semibold">{f.label}</span>
+                    <textarea
+                      value={draft[f.key]}
+                      onChange={(e) => setDraft((d) => ({ ...d, [f.key]: e.target.value }))}
+                      rows={2}
+                      placeholder={f.placeholder}
+                      className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                    />
+                  </label>
+                ))}
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-1 pt-4 border-t border-[#f0f1f5]">
+                  Diagnostic PESTEL
+                </h4>
+                <p className="mb-3.5 text-[12.5px] text-muted">Facteurs externes pouvant influencer l'activité de l'entreprise.</p>
+                <div className="grid grid-cols-2 gap-3.5 mb-5">
+                  {PESTEL_FIELDS.map((f) => (
+                    <label key={f.key} className="flex flex-col gap-1.5">
+                      <span className="text-[13px] font-semibold">{f.label}</span>
+                      <textarea
+                        value={draft[f.key]}
+                        onChange={(e) => setDraft((d) => ({ ...d, [f.key]: e.target.value }))}
+                        rows={2}
+                        placeholder={f.placeholder}
+                        className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
+                      />
+                    </label>
+                  ))}
+                </div>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-1 pt-4 border-t border-[#f0f1f5]">
+                  Projet de plan d'action
+                </h4>
+                <p className="mb-3.5 text-[12.5px] text-muted">Actions proposées à la suite du diagnostic SWOT/PESTEL.</p>
                 <label className="flex flex-col gap-1.5 mb-5">
-                  <span className="text-[13px] font-semibold">Menaces</span>
                   <textarea
-                    value={draft.menaces}
-                    onChange={(e) => setDraft((d) => ({ ...d, menaces: e.target.value }))}
-                    rows={2}
-                    placeholder="Risques concurrentiels, réglementaires ou sectoriels…"
+                    value={draft.planAction}
+                    onChange={(e) => setDraft((d) => ({ ...d, planAction: e.target.value }))}
+                    rows={3}
+                    placeholder="Actions recommandées, échéances, accompagnement envisagé…"
                     className="w-full px-3.5 py-2.5 border border-[#d6dae6] rounded-[10px] text-[13px] resize-y"
                   />
                 </label>
+
+                <h4 className="text-[13px] font-bold uppercase tracking-wide text-muted mb-1 pt-4 border-t border-[#f0f1f5]">
+                  Documents
+                </h4>
+                <p className="mb-3.5 text-[12.5px] text-muted">Formats acceptés : PDF, JPG, PNG.</p>
+                <div className="flex flex-col gap-3 mb-5">
+                  {DIAGNOSTIC_DOCS.map((d) => (
+                    <label
+                      key={d.key}
+                      className="flex items-center gap-3 px-3.5 py-3 rounded-[10px] cursor-pointer hover:bg-panel"
+                      style={{ border: `1.5px dashed ${draft[d.key] ? '#3f9540' : '#c8cdda'}` }}
+                    >
+                      <input type="file" onChange={setDraftFile(d.key)} className="hidden" />
+                      <Icon name={draft[d.key] ? 'CheckCircle' : 'UploadSimple'} size={19} className={draft[d.key] ? 'text-green shrink-0' : 'text-faint shrink-0'} />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[13px] font-semibold">{d.label}</div>
+                        <div className={`text-[11.5px] truncate ${draft[d.key] ? 'text-green font-semibold' : 'text-orange font-semibold'}`}>
+                          {draft[d.key] || 'Fichier requis — cliquez pour importer'}
+                        </div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
 
                 <button onClick={submitReport} className="w-full py-3 border-none bg-navy text-white rounded-[10px] font-bold text-[13px] cursor-pointer shadow-[0_4px_14px_-4px_rgba(31,42,107,.45)]">
                   Déposer le rapport
